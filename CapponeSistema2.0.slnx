@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/aplicacion/">
+    <Project Path="CapponeSistema.Aplicacion/CapponeSistema.Aplicacion.csproj" />
+  </Folder>
+  <Folder Name="/capaweb/">
+    <Project Path="CapponeSistema.Web/CapponeSistema.Web.csproj" />
+  </Folder>
+  <Folder Name="/Documentacion/">
+    <File Path="Documentacion/Fase_Analisis_CapponeSistema_v4.md" />
+    <File Path="Documentacion/README.md" />
+  </Folder>
+  <Folder Name="/dominio/">
+    <Project Path="CapponeSistema.Dominio/CapponeSistema.Dominio.csproj" />
+  </Folder>
+  <Folder Name="/infraestructura/">
+    <Project Path="CapponeSistema.Infraestructura/CapponeSistema.Infraestructura.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="CapponeSistema.Tests/CapponeSistema.Tests.csproj" Id="a642e14e-9c64-4828-8eae-eb519334307c" />
+  </Folder>
+</Solution>

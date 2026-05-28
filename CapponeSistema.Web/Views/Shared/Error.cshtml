@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container my-5 py-5 text-center">
+    <div class="card p-5 mx-auto" style="max-width: 560px; background-color: var(--bg-card); border: 1px solid rgba(239,68,68,0.2); border-radius: 20px;">
+
+        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background-color: rgba(239,68,68,0.1); border: 2px solid #ef4444; border-radius: 50%;">
+            <span class="text-danger display-6 font-weight-bold">✕</span>
+        </div>
+
+        <h2 class="text-white mb-2">Ups, algo salió mal</h2>
+        <p class="text-secondary mb-4">Ocurrió un error inesperado al procesar tu solicitud en el sistema.</p>
+
+        <div class="alert alert-danger bg-dark bg-opacity-25 border-danger text-danger small mb-4 text-start">
+            <strong>Sugerencia de desarrollo:</strong> Verifique las invariantes de negocio o las restricciones de clave única (INV-01) en la consola de SQL Server LocalDB.
+        </div>
+
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-gold w-100 py-2">Volver al Inicio</a>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Dejar Reseña";
+}
+
+<div class="container my-5 py-5 text-center">
+    <div class="card p-5 mx-auto shadow" style="max-width: 520px; background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px;">
+        <h3 class="text-white mb-2">Califica tu Experiencia</h3>
+        <p class="text-secondary small mb-4">Tu opinión es fundamental para el control de calidad de la barbería.</p>
+
+        <form action="/Home/GuardarResenia" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="codigo" value="@ViewBag.Codigo" />
+
+            <div class="mb-4">
+                <label class="form-label text-warning font-weight-bold d-block mb-2">Calificación (1 a 5 estrellas)</label>
+                <select name="calificacion" class="form-select bg-dark text-white border-secondary p-3 text-center mx-auto" style="max-width: 160px;" required>
+                    <option value="5">⭐⭐⭐⭐⭐ (Excelente)</option>
+                    <option value="4">⭐⭐⭐⭐ (Bueno)</option>
+                    <option value="3">⭐⭐⭐ (Regular)</option>
+                    <option value="2">⭐⭐ (Malo)</option>
+                    <option value="1">⭐ (Pésimo)</option>
+                </select>
+            </div>
+
+            <div class="mb-4 text-start">
+                <label class="form-label text-secondary">Comentario (Opcional - Máx. 500 caracteres)</label>
+                <textarea name="comentario" rows="3" class="form-control bg-dark text-white border-secondary" placeholder="Cuéntanos qué tal quedó tu corte..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold w-100 py-2">Enviar Calificación</button>
+        </form>
+    </div>
+</div>

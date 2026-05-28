@@ -1,0 +1,143 @@
+﻿@model IEnumerable<CapponeSistema.Dominio.Models.Reseña>
+@{
+    ViewData["Title"] = "CAPPONE Módulo Analítico";
+}
+
+<style>
+    :root {
+        --bg-base: #0f0f0f;
+        --bg-card: #1a1a1a;
+        --gold: #d4af37;
+    }
+
+    body {
+        background-color: var(--bg-base);
+        color: #f0ece0;
+    }
+
+    .card-custom {
+        background-color: var(--bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 24px;
+    }
+
+    .text-gold {
+        color: var(--gold) !important;
+    }
+
+    .btn-gold-outline {
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+        .btn-gold-outline:hover {
+            background-color: var(--gold);
+            color: #000;
+        }
+</style>
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-5" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px;">
+        <div class="d-flex align-items-center">
+            <span class="fw-bold text-white h4 mb-0"><span class="text-gold">CAPPONE</span> Módulo Analítico</span>
+        </div>
+        <div>
+            <a href="/Home/Index" class="btn btn-gold-outline btn-sm px-3 py-2 me-2">📊 VOLVER A CITAS</a>
+            <a href="/Account/Logout" class="btn btn-outline-danger btn-sm px-3 py-2">Cerrar Sesión</a>
+        </div>
+    </div>
+
+    <h2 class="text-white mb-4 fw-light">Métricas de Rendimiento Financiero</h2>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="card-custom h-100">
+                <h5 class="text-gold mb-4">💰 Ingresos Totales por Especialista</h5>
+                <div class="table-responsive">
+                    <table class="table table-dark table-borderless align-middle mb-0">
+                        <thead>
+                            <tr class="text-secondary small" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                <th>Barbero</th>
+                                <th class="text-center">Citas Exitosas</th>
+                                <th class="text-end">Total Recaudado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.IngresosEspecialistas != null)
+                            {
+                                foreach (var item in ViewBag.IngresosEspecialistas)
+                                {
+                                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">
+                                        <td class="text-white py-3 fw-bold">@item.NombreBarbero</td>
+                                        <td class="text-center text-secondary">@item.CitasExitosas</td>
+                                        <td class="text-end text-gold fw-bold">S/ @item.TotalRecaudado.ToString("0.00")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-3">No hay datos financieros procesados.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card-custom h-100">
+                <h5 class="text-white mb-4">📊 Simulación Gráfica de Ocupación Semanal</h5>
+                <div class="d-flex justify-content-between align-items-end h-75 px-3 py-2">
+                    <div class="text-center"><div style="height: 60px; width: 35px; background-color: var(--gold); border-radius: 4px;" class="mx-auto mb-2"></div><span class="small text-secondary">Lun</span></div>
+                    <div class="text-center"><div style="height: 110px; width: 35px; background-color: var(--gold); border-radius: 4px;" class="mx-auto mb-2"></div><span class="small text-secondary">Mar</span></div>
+                    <div class="text-center"><div style="height: 140px; width: 35px; background-color: var(--gold); border-radius: 4px;" class="mx-auto mb-2"></div><span class="small text-secondary">Mié</span></div>
+                    <div class="text-center"><div style="height: 80px; width: 35px; background-color: var(--gold); border-radius: 4px;" class="mx-auto mb-2"></div><span class="small text-secondary">Jue</span></div>
+                    <div class="text-center"><div style="height: 180px; width: 35px; background-color: var(--gold); border-radius: 4px;" class="mx-auto mb-2"></div><span class="small fw-bold text-white">Vie</span></div>
+                    <div class="text-center"><div style="height: 100px; width: 35px; background-color: var(--gold); border-radius: 4px;" class="mx-auto mb-2"></div><span class="small text-secondary">Sáb</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card-custom shadow-sm">
+                <h5 class="text-gold mb-4"><i class="fas fa-comments me-2"></i> ⭐ Control de Calidad: Reseñas y Feedback de Clientes</h5>
+
+                <div class="row g-3">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var reseña in Model)
+                        {
+                            <div class="col-md-6">
+                                <div class="p-3 h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px;">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-warning small">
+                                            @string.Concat(Enumerable.Repeat("★", reseña.Calificacion))
+                                        </span>
+                                        <small class="text-muted" style="font-size: 0.75rem;">@reseña.FechaReseña.ToString("dd/MM/yyyy")</small>
+                                    </div>
+                                    <p class="text-white small mb-2" style="font-style: italic;">"@reseña.Comentario"</p>
+                                    <div class="text-start" style="border-top: 1px solid rgba(255,255,255,0.03); padding-top: 4px;">
+                                        <small class="text-muted" style="font-size: 0.7rem;">Especialista: <span class="text-secondary">@reseña.Barbero?.Nombre</span></small>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12 text-center py-4">
+                            <p class="text-muted small mb-0">No hay opiniones ni calificaciones registradas en la base de datos.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
