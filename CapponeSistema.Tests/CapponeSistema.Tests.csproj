@@ -11,18 +11,21 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="Moq" Version="4.20.72" />
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit.Analyzers" Version="3.9.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />
+    <PackageReference Include="Testcontainers.MsSql" Version="4.12.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\CapponeSistema.Aplicacion\CapponeSistema.Aplicacion.csproj" />
     <ProjectReference Include="..\CapponeSistema.Dominio\CapponeSistema.Dominio.csproj" />
     <ProjectReference Include="..\CapponeSistema.Infraestructura\CapponeSistema.Infraestructura.csproj" />
+    <ProjectReference Include="..\CapponeSistema.Web\CapponeSistema.Web.csproj" />
   </ItemGroup>
 
   <ItemGroup>

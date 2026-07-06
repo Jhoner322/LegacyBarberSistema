@@ -1,16 +1,19 @@
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.EntityFrameworkCore;
 using CapponeSistema.Infraestructura.Data;
-using CapponeSistema.Infraestructura.Services;
 using CapponeSistema.Aplicacion.Services;
+using CapponeSistema.Infraestructura.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configurar la conexión física e indicar que las migraciones se guarden en la capa Web
+// 1. Configuración de Base de Datos
 builder.Services.AddDbContext<CapponeDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
     b => b.MigrationsAssembly("CapponeSistema.Web")));
 
-// Configuración de Sesiones para seguridad del Administrador
+// 2. Configuración de Sesiones y Autenticación
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -28,12 +31,13 @@ builder.Services.AddAuthentication("ClienteAuth")
 
 builder.Services.AddControllersWithViews();
 
-// Inyección de dependencias cruzando la arquitectura limpia
+// 3. Inyección de dependencias (Arquitectura Limpia)
 builder.Services.AddScoped<IReservaService, ReservaService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 var app = builder.Build();
 
+// 4. Configuración del Pipeline de Middleware
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -43,17 +47,16 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-app.UseAuthentication();
-app.UseAuthorization();
 
+app.UseAuthentication();
+app.UseAuthorization(); // Se eliminó el duplicado
 app.UseSession();
-app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// Bloque automático de aseguramiento de base de datos
+// 5. Bloque automático de aseguramiento de base de datos
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<CapponeDbContext>();
@@ -61,3 +64,6 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
+// NECESARIO PARA LAS PRUEBAS DE INTEGRACIÓN:
+public partial class Program { }
