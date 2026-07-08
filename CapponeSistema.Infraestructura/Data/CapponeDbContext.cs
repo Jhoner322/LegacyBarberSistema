@@ -17,6 +17,8 @@ namespace CapponeSistema.Infraestructura.Data
         public DbSet<Reseña> Reseñas => Set<Reseña>();
         public DbSet<ClienteUser> ClientesUsers => Set<ClienteUser>();
 
+        public object Reservas { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
