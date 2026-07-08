@@ -57,13 +57,21 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 // 5. Bloque automático de aseguramiento de base de datos
+// 5. Bloque automático de aseguramiento de base de datos (Protegido)
 using (var scope = app.Services.CreateScope())
 {
-    var context = scope.ServiceProvider.GetRequiredService<CapponeDbContext>();
-    context.Database.EnsureCreated();
+    try
+    {
+        var context = scope.ServiceProvider.GetRequiredService<CapponeDbContext>();
+        context.Database.EnsureCreated(); // Intenta crear las tablas y el Seed Data
+    }
+    catch (Exception ex)
+    {
+        // Si hay un error de conexión, lo atrapamos para que NO mate a la aplicación (Evita el 500.30)
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Ocurrió un error gravísimo al conectar con SQL Server en la nube.");
+    }
 }
-
 app.Run();
-
 // NECESARIO PARA LAS PRUEBAS DE INTEGRACIÓN:
 public partial class Program { }
