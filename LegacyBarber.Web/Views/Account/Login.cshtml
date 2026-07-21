@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+<div class="container my-5 py-5 text-center">
+    <div class="card p-5 mx-auto shadow" style="max-width: 460px; background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 15px;">
+        <h3 class="text-white mb-2">Ingresar a Legacy Barber</h3>
+        <p class="text-secondary small mb-4">Accede para gestionar tus citas express</p>
+
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div class="text-danger small mb-3">@Html.ValidationSummary(true)</div>
+
+            <div class="mb-3 text-start">
+                <label class="form-label text-muted">Correo Electrónico</label>
+                <input type="email" name="email" class="form-control bg-dark text-white border-secondary" required />
+            </div>
+            <div class="mb-4 text-start">
+                <label class="form-label text-muted">Contraseña</label>
+                <input type="password" name="password" class="form-control bg-dark text-white border-secondary" required />
+            </div>
+
+            <button type="submit" class="btn btn-gold w-100 py-2 mb-3">Iniciar Sesión</button>
+            <p class="text-secondary small m-0">¿No tienes cuenta? <a asp-action="Registro" class="text-warning text-decoration-none">Regístrate aquí</a></p>
+        </form>
+    </div>
+</div>

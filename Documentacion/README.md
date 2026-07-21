@@ -1,4 +1,4 @@
-# FASE DE DISEÑO — CapponeSistema
+# FASE DE DISEÑO — LegacyBarber
 ## Sistema Web de Reservas para Barbería Cappone
 
 **Metodología:** Scrum + Specification Driven Development (SDD)
@@ -42,14 +42,14 @@
 USE master;
 GO
 
-IF DB_ID('CapponeDB') IS NOT NULL
-    DROP DATABASE CapponeDB;
+IF DB_ID('LegacyBarberDB') IS NOT NULL
+    DROP DATABASE LegacyBarberDB;
 GO
 
-CREATE DATABASE CapponeDB;
+CREATE DATABASE LegacyBarberDB;
 GO
 
-USE CapponeDB;
+USE LegacyBarberDB;
 GO
 
 -- ============================================================
@@ -400,7 +400,7 @@ modelBuilder.Entity<Resenia>()
 
 ### 2.1 Visión General
 
-CapponeSistema es una **aplicación web monolítica de 3 capas** ejecutada íntegramente en una sola PC de laboratorio. No tiene despliegue en la nube ni múltiples servidores. El diagrama de arquitectura debe mostrar tres bloques apilados verticalmente más los actores externos.
+LegacyBarber es una **aplicación web monolítica de 3 capas** ejecutada íntegramente en una sola PC de laboratorio. No tiene despliegue en la nube ni múltiples servidores. El diagrama de arquitectura debe mostrar tres bloques apilados verticalmente más los actores externos.
 
 ### 2.2 Actores externos (extremo superior del diagrama)
 
@@ -753,5 +753,6 @@ Pantalla 6/7         ──[Cerrar Sesión]────────────�
 
 ---
 
-*CapponeSistema — Fase de Diseño v1.0 | Metodología Scrum + SDD*
+*LegacyBarber — Fase de Diseño v1.0 | Metodología Scrum + SDD*
 *IS-487 Gestión de Riesgos TI y Seguridad | UNSCH | Mayo 2026*
+

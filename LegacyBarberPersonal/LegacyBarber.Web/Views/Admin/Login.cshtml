@@ -1,0 +1,31 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body class="d-flex align-items-center justify-content-center" style="height: 100vh; background-color: var(--bg-base);">
+    <div class="card p-5" style="width: 100%; max-width: 420px; background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px;">
+        <div class="text-center mb-4">
+            <h1 class="text-warning logo-font m-0">LEGACY BARBER</h1>
+            <small class="text-muted">PANEL ADMINISTRATIVO</small>
+        </div>
+        <form asp-controller="Admin" asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label text-secondary">Usuario</label>
+                <input type="text" name="usuario" class="form-control bg-dark text-white border-secondary" required />
+            </div>
+            <div class="mb-4">
+                <label class="form-label text-secondary">Contraseña</label>
+                <input type="password" name="password" class="form-control bg-dark text-white border-secondary" required />
+            </div>
+            <button type="submit" class="btn btn-gold w-100 py-2">Ingresar →</button>
+        </form>
+    </div>
+</body>
+</html>

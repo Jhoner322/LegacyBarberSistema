@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/aplicacion/">
+    <Project Path="LegacyBarber.Aplicacion/LegacyBarber.Aplicacion.csproj" />
+  </Folder>
+  <Folder Name="/capaweb/">
+    <Project Path="LegacyBarber.Web/LegacyBarber.Web.csproj" />
+  </Folder>
+  <Folder Name="/Documentacion/">
+    <File Path="Documentacion/README.md" />
+  </Folder>
+  <Folder Name="/dominio/">
+    <Project Path="LegacyBarber.Dominio/LegacyBarber.Dominio.csproj" />
+  </Folder>
+  <Folder Name="/infraestructura/">
+    <Project Path="LegacyBarber.Infraestructura/LegacyBarber.Infraestructura.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="LegacyBarber.Tests/LegacyBarber.Tests.csproj" />
+    <Project Path="LegacyBarber.UnitTest/LegacyBarber.UnitTest.csproj" />
+  </Folder>
+</Solution>

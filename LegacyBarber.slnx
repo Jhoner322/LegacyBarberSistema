@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/aplicacion/">
+    <Project Path="LegacyBarber.Aplicacion/LegacyBarber.Aplicacion.csproj" />
+  </Folder>
+  <Folder Name="/capaweb/">
+    <Project Path="LegacyBarber.Web/LegacyBarber.Web.csproj" />
+  </Folder>
+  <Folder Name="/Documentacion/">
+    <File Path="Documentacion/Fase_Analisis_LegacyBarber_v4.md" />
+    <File Path="Documentacion/README.md" />
+  </Folder>
+  <Folder Name="/dominio/">
+    <Project Path="LegacyBarber.Dominio/LegacyBarber.Dominio.csproj" />
+  </Folder>
+  <Folder Name="/infraestructura/">
+    <Project Path="LegacyBarber.Infraestructura/LegacyBarber.Infraestructura.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="LegacyBarber.Tests/LegacyBarber.Tests.csproj" Id="a642e14e-9c64-4828-8eae-eb519334307c" />
+    <Project Path="LegacyBarber.UnitTest/LegacyBarber.UnitTest.csproj" />
+  </Folder>
+</Solution>
+

@@ -1,0 +1,302 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+    var barberos = ViewBag.Barberos as IEnumerable<Barbero>;
+    var servicios = ViewBag.Servicios as IEnumerable<Servicio>;
+}
+<div class="hero-section position-relative overflow-hidden py-5">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-copy">
+                <a href="https://www.google.com/maps/search/?api=1&query=Barber%C3%ADa+Ayacucho" target="_blank" class="hero-badge">
+                    ◆ BARBERÍA AYACUCHO
+                </a>
+                <p class="eyebrow text-warning">Barbería premium con identidad única</p>
+                <h1 class="display-4 hero-title">El arte del corte</h1>
+                <h2 class="hero-subtitle">perfectamente ejecutado</h2>
+                <p class="text-secondary lead mb-4">Reserva tu cita y vive un estilo contemporáneo con estilo rojo/navy, detalles dorados y experiencia visual de primera.</p>
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="#modulo-reserva" class="btn btn-gold btn-lg">Reservar Ahora</a>
+                    <a href="#seccion-servicios" class="btn btn-outline-gold btn-lg">Ver Servicios</a>
+                </div>
+                <div class="d-flex flex-wrap gap-3 hero-stats">
+                    <div class="stat-card">
+                        <span>500+</span>
+                        <small>Clientes felices</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>24/7</span>
+                        <small>Reservas disponibles</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>4.9★</span>
+                        <small>Calificación</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 hero-visual position-relative">
+                <div class="hero-panel glass-panel p-4">
+                    <div class="hero-panel-top d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-secondary">Top Trend</span>
+                        <small class="text-secondary">Últimas reservas</small>
+                    </div>
+                    <img src="~/images/foto-barberia.jpg" class="img-fluid rounded-4" alt="Legacy Barber Local" />
+                    <div class="hero-panel-footer mt-4 d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="text-white mb-1">Legacy Barber</h5>
+                            <p class="text-secondary mb-0">Espacio contemporáneo con energía urbana.</p>
+                        </div>
+                        <span class="text-price">S/ 90</span>
+                    </div>
+                </div>
+                <div class="hero-floating-card glass-card px-4 py-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="hero-floating-icon">⚡</span>
+                        <div>
+                            <p class="text-secondary mb-1">Afilado instantáneo</p>
+                            <strong class="text-white">Citas en menos de 5 minutos</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="seccion-servicios" class="container my-5 py-5">
+    <div class="section-header mb-5 text-center">
+        <small class="text-warning text-uppercase">Servicios destacados</small>
+        <h2 class="text-white display-6">Elige tu experiencia con actitud</h2>
+        <p class="text-secondary mx-auto" style="max-width: 680px;">Diseños modernos, cortes clásicos y barbería premium con una propuesta visual diferenciada.</p>
+    </div>
+    <div class="row g-4 service-grid">
+        @foreach (var serv in servicios!)
+        {
+            <div class="col-md-6 col-xl-3">
+                <div class="service-card p-4 h-100">
+                    <div class="service-card-tag">@serv.Emoji</div>
+                    <h4 class="text-white mt-3">@serv.Nombre</h4>
+                    <p class="text-secondary small mb-4">@serv.Descripcion</p>
+                    <div class="service-card-footer d-flex justify-content-between align-items-center mt-auto">
+                        <span class="text-price fs-4">S/ @serv.Precio</span>
+                        <span class="badge bg-secondary">⏱ @serv.DuracionMin min</span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="row gx-4 mt-5 feature-strip">
+        <div class="col-md-4 feature-pill glass-card p-4">
+            <h6 class="text-warning mb-2">Rapidez</h6>
+            <p class="text-secondary mb-0">Consulta y reserva sin esperas.</p>
+        </div>
+        <div class="col-md-4 feature-pill glass-card p-4">
+            <h6 class="text-warning mb-2">Precisión</h6>
+            <p class="text-secondary mb-0">Estilos definidos con detalles dorados.</p>
+        </div>
+        <div class="col-md-4 feature-pill glass-card p-4">
+            <h6 class="text-warning mb-2">Confianza</h6>
+            <p class="text-secondary mb-0">Equipo profesional y ambiente exclusivo.</p>
+        </div>
+    </div>
+</div>
+
+<div id="modulo-reserva" class="container my-5 py-5">
+    <div class="reservation-layout row gy-4 gx-5 justify-content-center">
+        <div class="col-lg-5 col-xl-4 reservation-summary-panel">
+            <div class="summary-card p-4 text-center">
+                <h5 class="text-warning mb-3 logo-font">Reserva rápida</h5>
+                <p class="text-secondary mb-4">Tu cita se arma paso a paso: servicio, barbero, fecha, hora y confirmación al instante.</p>
+                <div class="summary-item mb-3">
+                    <span class="summary-title">Servicio</span>
+                    <p class="summary-text">Elige entre cortes clásicos, retoques de barba, combo premium o estilo moderno.</p>
+                </div>
+                <div class="summary-item mb-3">
+                    <span class="summary-title">Barbero</span>
+                    <p class="summary-text">Reserva con el especialista que prefieras y ve su estilo antes de elegir.</p>
+                </div>
+                <div class="summary-item mb-3">
+                    <span class="summary-title">Fecha y hora</span>
+                    <p class="summary-text">Selecciona el día y el horario exacto que mejor te convenga.</p>
+                </div>
+                <div class="summary-item mb-3">
+                    <span class="summary-title">Confirmación</span>
+                    <p class="summary-text">Recibe la cita confirmada enseguida y vuelve cuando quieras.</p>
+                </div>
+                <div class="summary-note text-secondary mt-4">Si inicias sesión, tus datos se guardan y el proceso es incluso más rápido.</div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 col-xl-6 reservation-panel">
+            <div class="card reservation-card p-4 mx-auto" style="background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; max-width: 100%;">
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom border-secondary" style="--bs-border-opacity: .08;">
+                    <div>
+                        <h5 class="text-white mb-1 logo-font">Módulo de Reservas</h5>
+                        <small class="text-secondary">Sigue el flujo paso a paso para completar tu cita</small>
+                    </div>
+                    <div class="text-end">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="small text-secondary d-block">Sesión activa: <strong class="text-warning">@User.Identity.Name</strong></span>
+                            <a asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-outline-gold mt-2">Salir</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-outline-gold">Iniciar Sesión</a>
+                        }
+                    </div>
+                </div>
+
+                <div class="steps-grid mb-4">
+                    <div class="step-box active"><strong>1</strong><span>Servicio</span></div>
+                    <div class="step-box"><strong>2</strong><span>Barbero</span></div>
+                    <div class="step-box"><strong>3</strong><span>Fecha</span></div>
+                    <div class="step-box"><strong>4</strong><span>Hora</span></div>
+                    <div class="step-box"><strong>5</strong><span>Datos</span></div>
+                </div>
+
+                <form id="reservaForm" asp-controller="Home" asp-action="Reservar" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="SelectedServicioId" name="ServicioId" />
+                    <input type="hidden" id="SelectedBarberoId" name="BarberoId" />
+                    <input type="hidden" id="SelectedHora" name="Hora" />
+
+                    <div class="wizard-step" id="step1">
+                        <h4 class="text-white mb-3">Elige tu servicio</h4>
+                        <div class="row g-3">
+                            @foreach (var serv in servicios)
+                            {
+                                <div class="col-12">
+                                    <div class="selectable-box d-flex justify-content-between align-items-center" onclick="selectServio(event, @serv.Id)">
+                                        <div><span class="fs-2">@serv.Emoji</span> <strong class="ms-3">@serv.Nombre</strong></div>
+                                        <div class="text-price fs-5">S/ @serv.Precio</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="text-end mt-4"><button type="button" class="btn btn-gold px-4" onclick="nextStep(2)" id="btnNext1" disabled>Siguiente →</button></div>
+                    </div>
+
+                    <div class="wizard-step d-none" id="step2">
+                        <h4 class="text-white mb-3">Selecciona el barbero</h4>
+                        <div class="row g-3">
+                            @foreach (var barb in barberos!)
+                            {
+                                <div class="col-md-6">
+                                    <div class="selectable-box text-center p-4" onclick="selectBarbero(event, @barb.Id)">
+                                        <div class="fs-1 mb-2">@barb.Avatar</div>
+                                        <h5 class="text-white m-0">@barb.Nombre</h5>
+                                        <p class="text-secondary small mt-1">@barb.Especialidad</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(1)">← Anterior</button>
+                            <button type="button" class="btn btn-gold px-4" onclick="nextStep(3)" id="btnNext2" disabled>Siguiente →</button>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step d-none" id="step3">
+                        <h4 class="text-white mb-3">Selecciona la fecha</h4>
+                        <input type="date" class="form-control bg-dark text-white border-secondary p-3" id="fechaInput" name="Fecha" min="@DateTime.Now.ToString("yyyy-MM-dd")" onchange="validateFecha()" />
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(2)">← Anterior</button>
+                            <button type="button" class="btn btn-gold px-4" onclick="loadHorariosYContinuar()" id="btnNext3" disabled>Siguiente →</button>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step d-none" id="step4">
+                        <h4 class="text-white mb-3">Elige tu horario</h4>
+                        <div id="container-horarios" class="row g-3"></div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(3)">← Anterior</button>
+                            <button type="button" class="btn btn-gold px-4" onclick="nextStep(5)" id="btnNext4" disabled>Siguiente →</button>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step d-none" id="step5">
+                        <h4 class="text-white mb-3">Tus datos de contacto</h4>
+
+                        <div class="mb-3">
+                            <label class="form-label text-secondary">Nombre Completo *</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" name="NombreCliente"
+                                   value="@(User.Identity?.IsAuthenticated == true ? User.Identity.Name : "")" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-secondary">Teléfono (9 dígitos) *</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" name="Telefono"
+                                   value="@(User.Identity?.IsAuthenticated == true ? User.FindFirst("Telefono")?.Value : "")" required pattern="^\d{9}$" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-secondary">Correo Electrónico *</label>
+                            <input type="email" class="form-control bg-dark text-white border-secondary" name="Email"
+                                   value="@(User.Identity?.IsAuthenticated == true ? User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value : "")" required />
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-secondary" onclick="prevStep(4)">← Anterior</button>
+                            <button type="submit" class="btn btn-gold px-5">Confirmar Reserva</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectServio(evt, id) {
+        document.getElementById('SelectedServicioId').value = id;
+        const card = evt.currentTarget;
+        card.parentElement.parentElement.querySelectorAll('.selectable-box').forEach(el => el.classList.remove('selected'));
+        card.classList.add('selected');
+        document.getElementById('btnNext1').removeAttribute('disabled');
+    }
+    function selectBarbero(evt, id) {
+        document.getElementById('SelectedBarberoId').value = id;
+        const card = evt.currentTarget;
+        card.parentElement.parentElement.querySelectorAll('.selectable-box').forEach(el => el.classList.remove('selected'));
+        card.classList.add('selected');
+        document.getElementById('btnNext2').removeAttribute('disabled');
+    }
+    function validateFecha() {
+        if(document.getElementById('fechaInput').value) document.getElementById('btnNext3').removeAttribute('disabled');
+    }
+    async function loadHorariosYContinuar() {
+        const barberoId = document.getElementById('SelectedBarberoId').value;
+        const fecha = document.getElementById('fechaInput').value;
+        const servicioId = document.getElementById('SelectedServicioId').value;
+        const container = document.getElementById('container-horarios');
+        nextStep(4);
+        const response = await fetch(`/api/horarios?barberoId=${barberoId}&fecha=${fecha}&servicioId=${servicioId}`);
+        const horarios = await response.json();
+        container.innerHTML = "";
+        if(horarios.length === 0) {
+            container.innerHTML = "<div class='col-12 text-danger'>No hay horarios disponibles.</div>";
+            return;
+        }
+        horarios.forEach(h => {
+            container.innerHTML += `<div class='col-3'><div class='time-slot' onclick='selectHora(event, "${h}")'>${h}</div></div>`;
+        });
+    }
+    function selectHora(evt, hora) {
+        document.getElementById('SelectedHora').value = hora;
+        const card = evt.currentTarget;
+        card.parentElement.parentElement.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+        card.classList.add('selected');
+        document.getElementById('btnNext4').removeAttribute('disabled');
+    }
+    function nextStep(step) {
+        document.querySelectorAll('.wizard-step').forEach(el => el.classList.add('d-none'));
+        const target = document.getElementById('step' + step);
+        if (target) target.classList.remove('d-none');
+        document.querySelectorAll('.step-box').forEach((el, i) => {
+            if(i < step) el.classList.add('active'); else el.classList.remove('active');
+        });
+    }
+    function prevStep(step) { nextStep(step); }
+</script>

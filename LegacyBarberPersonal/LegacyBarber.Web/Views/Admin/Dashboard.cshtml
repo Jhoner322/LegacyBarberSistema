@@ -1,0 +1,198 @@
+@model IEnumerable<LegacyBarber.Dominio.Models.Cita>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Legacy Barber</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body>
+    <nav class="navbar-custom d-flex align-items-center">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <span class="logo-font text-warning fs-4">LEGACY BARBER <span class="text-muted small fs-6">admin</span></span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-secondary px-3 me-2">🌐 Ver Sitio Público</a>
+                <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-gold btn-sm px-3">📅 Citas</a>
+                <a asp-controller="Admin" asp-action="Servicios" class="btn btn-outline-gold btn-sm px-3">📚 Catálogo</a>
+                <a asp-controller="Admin" asp-action="Reportes" class="btn btn-outline-gold btn-sm px-3">📈 Reportes</a>
+                <a asp-controller="Admin" asp-action="Logout" class="btn btn-outline-secondary btn-sm">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5 py-4">
+        @if (TempData["ToastMsgAdmin"] != null)
+        {
+            <div class="alert alert-success bg-dark text-success border-success mb-4">@TempData["ToastMsgAdmin"]</div>
+        }
+
+        <div class="row g-3 mb-5 text-center">
+            <div class="col-md-3">
+                <div class="p-4 rounded-3" style="background-color: var(--bg-card); border-bottom: 2px solid var(--accent);">
+                    <small class="text-muted tracking-wider d-block mb-1">CITAS HOY</small>
+                    <h2 class="text-white font-weight-bold m-0">@ViewBag.CitasHoyCount</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-3" style="background-color: var(--bg-card); border-bottom: 2px solid var(--accent);">
+                    <small class="text-muted tracking-wider d-block mb-1">INGRESOS ESTIMADOS</small>
+                    <h2 class="text-warning font-weight-bold m-0">S/ @ViewBag.IngresosHoy</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-3" style="background-color: var(--bg-card); border-bottom: 2px solid var(--accent);">
+                    <small class="text-muted tracking-wider d-block mb-1">TASA OCUPACI�N</small>
+                    <h2 class="text-white font-weight-bold m-0">@ViewBag.TasaOcupacion%</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 rounded-3" style="background-color: var(--bg-card); border-bottom: 2px solid var(--accent);">
+                    <small class="text-muted tracking-wider d-block mb-1">SOLICITUDES PENDIENTES</small>
+                    <h2 class="text-danger font-weight-bold m-0">@ViewBag.PendientesCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-3" style="background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.07);">
+            <h3 class="text-white mb-4">Listado General Operativo</h3>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr class="text-warning">
+                            <th>Código</th>
+                            <th>Cliente</th>
+                            <th>Servicio</th>
+                            <th>Barbero</th>
+                            <th>Fecha / Hora</th>
+                            <th>Precio</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones de Estado (RF-08)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="font-weight-bold text-warning">@item.Codigo</td>
+                                <td>@item.NombreCliente<br><small class="text-muted">📞 @item.Telefono</small></td>
+                                <td>@item.Servicio?.Nombre</td>
+                                <td>@item.Barbero?.Nombre</td>
+                                <td>@item.Fecha.ToShortDateString()<br><small class="text-muted">⏰ @item.HoraInicio.ToString(@"hh\:mm")</small></td>
+                                <td><span class="text-price">S/ @item.Precio</span></td>
+                                <td>
+                                    @if (item.Estado == "pendiente")
+                                    {
+                                        <span class="badge bg-warning text-dark">Pendiente</span>
+                                    }
+                                    else if (item.Estado == "confirmada")
+                                    {
+                                        <span class="badge bg-success">Confirmada</span>
+                                    }
+                                    else if (item.Estado == "completada")
+                                    {
+                                        <span class="badge bg-secondary mb-1 d-block">Completada</span>
+
+                                        <button type="button" class="btn btn-xs btn-outline-warning py-0 px-1 w-100"
+                                                style="font-size: 0.65rem; border-radius: 4px;"
+                                                onclick="mostrarQR('@item.Codigo')">
+                                            📲 Mostrar QR Cliente
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Cancelada</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <form asp-action="CambiarEstado" method="post" class="d-inline gap-1">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        @if (item.Estado == "pendiente")
+                                        {
+                                            <button type="submit" name="nuevoEstado" value="confirmada" class="btn btn-sm btn-success px-2 py-1">Confirmar</button>
+                                        }
+                                        @if (item.Estado == "confirmada")
+                                        {
+                                            <button type="submit" name="nuevoEstado" value="completada" class="btn btn-sm btn-secondary px-2 py-1">✅ Completar</button>
+                                        }
+                                        @if (item.Estado != "cancelada" && item.Estado != "completada")
+                                        {
+                                            <button type="submit" name="nuevoEstado" value="cancelada" class="btn btn-sm btn-danger px-2 py-1">Cancelar</button>
+                                        }
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="qrModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 350px;">
+            <div class="modal-content text-center text-white" style="background-color: #111111; border: 1px solid rgba(255,255,255,0.1);">
+                <div class="modal-header border-0 pe-3 pt-3">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pb-5">
+                    <h5 class="logo-font text-warning mb-1" style="color: var(--accent) !important;">ESCANEA PARA CALIFICAR</h5>
+                    <p class="text-muted small mb-4">C�digo de Cita: <span id="modalCodigoCita" class="fw-bold text-white"></span></p>
+
+                    <div id="contenedorQR" class="p-3 bg-white rounded-3 d-inline-block shadow"></div>
+
+                    <small class="text-muted d-block mt-4">El cliente ingresar� su feedback desde su smartphone</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        let modalBootstrap = null;
+        let qrInstancia = null;
+
+        function mostrarQR(codigoCita) {
+        // Inicializamos el modal de Bootstrap si no existe
+        if (!modalBootstrap) {
+        modalBootstrap = new bootstrap.Modal(document.getElementById('qrModal'));
+        }
+
+        // Seteamos el texto del c�digo en el encabezado
+        document.getElementById('modalCodigoCita').innerText = codigoCita;
+
+        // Construimos la URL din�mica absoluta que leer� el celular del cliente
+        // window.location.origin detecta autom�ticamente si est�s en https://localhost:7079
+        const urlResenia = window.location.origin + "/Home/Resenia?codigo=" + codigoCita;
+
+        // Limpiamos el contenedor por si hab�a un QR viejo de otra cita
+        const contenedor = document.getElementById('contenedorQR');
+        contenedor.innerHTML = "";
+
+        // Generamos el nuevo c�digo QR acoplado al link de control de calidad
+        qrInstancia = new QRCode(contenedor, {
+        text: urlResenia,
+        width: 200,
+        height: 200,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+        });
+
+        // Desplegamos el modal en pantalla de forma s�ncrona
+        modalBootstrap.show();
+        }
+    </script>
+</body>
+</html>
