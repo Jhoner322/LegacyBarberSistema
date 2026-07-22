@@ -1,5 +1,5 @@
 # FASE DE DISEÑO — LegacyBarber
-## Sistema Web de Reservas para Barbería Legacy Barber
+## Sistema Web de Reservas para Barbería Cappone
 
 **Metodología:** Scrum + Specification Driven Development (SDD)
 
@@ -25,7 +25,7 @@
 
 ## 1. Script de Base de Datos
 
-> **Motor:** PostgreSQL
+> **Motor:** PostgreSQL (incluido con Visual Studio 2022)
 > **Base de datos:** `LegacyBarberDB`
 > **Estrategia:** Code-First con EF Core 8.0 — el script refleja exactamente las migraciones que genera `Add-Migration InitialCreate` + `Update-Database`.
 
@@ -33,11 +33,24 @@
 
 ```sql
 -- ============================================================
--- LEGACY BARBER DB — Script de creación completo
+-- LegacyBarber DB — Script de creación completo
 -- Motor:   PostgreSQL
 -- ORM:     Entity Framework Core 8.0 (Code-First)
 -- Versión: 1.0 | Mayo 2026
 -- ============================================================
+
+USE master;
+GO
+
+IF DB_ID('LegacyBarberDB') IS NOT NULL
+    DROP DATABASE LegacyBarberDB;
+GO
+
+CREATE DATABASE LegacyBarberDB;
+GO
+
+USE LegacyBarberDB;
+GO
 
 -- ============================================================
 -- TABLA: Barberos
@@ -50,7 +63,7 @@ CREATE TABLE Barberos (
     Especialidad   NVARCHAR(150) NOT NULL,
     Avatar         NVARCHAR(10)  NOT NULL DEFAULT '✂️',  -- emoji representativo
     Activo         BIT           NOT NULL DEFAULT 1,
-    FechaRegistro  TIMESTAMP     NOT NULL DEFAULT NOW()
+    FechaRegistro  DATETIME2     NOT NULL DEFAULT GETDATE()
 );
 GO
 
@@ -63,8 +76,8 @@ CREATE TABLE Servicios (
     Id           INT             IDENTITY(1,1) PRIMARY KEY,
     Nombre       NVARCHAR(100)   NOT NULL,
     Descripcion  NVARCHAR(300)   NOT NULL,
-    Precio       DECIMAL(10, 2)  NOT NULL CHECK (Precio > 0),
-    DuracionMin  INT             NOT NULL CHECK (DuracionMin > 0),
+    Precio       DECIMAL(10, 2)  NOT NULL CHECK (Precio > 0),      -- INV guarda: precio > 0
+    DuracionMin  INT             NOT NULL CHECK (DuracionMin > 0),  -- duración en minutos
     Emoji        NVARCHAR(10)    NOT NULL DEFAULT '✂️',
     Activo       BIT             NOT NULL DEFAULT 1
 );
@@ -76,7 +89,7 @@ GO
 -- INV-06: La hora de reserva debe estar dentro de este rango.
 -- ============================================================
 CREATE TABLE HorariosBarbero (
-    Id          SERIAL PRIMARY KEY,
+    Id          INT  IDENTITY(1,1) PRIMARY KEY,
     BarberoId   INT  NOT NULL REFERENCES Barberos(Id) ON DELETE CASCADE,
     DiaSemana   INT  NOT NULL CHECK (DiaSemana BETWEEN 0 AND 6),
                      -- 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
@@ -94,21 +107,21 @@ GO
 -- INV-03: Telefono con exactamente 9 dígitos.
 -- ============================================================
 CREATE TABLE Citas (
-    Id             SERIAL        PRIMARY KEY,
-    Codigo         VARCHAR(10)   NOT NULL UNIQUE,
+    Id             INT           IDENTITY(1,1) PRIMARY KEY,
+    Codigo         NVARCHAR(10)  NOT NULL UNIQUE,         -- Código legible: C######
     BarberoId      INT           NOT NULL REFERENCES Barberos(Id),
     ServicioId     INT           NOT NULL REFERENCES Servicios(Id),
-    NombreCliente  VARCHAR(100)  NOT NULL,
-    Telefono       VARCHAR(9)    NOT NULL,
-    Email          VARCHAR(200)  NULL,
+    NombreCliente  NVARCHAR(100) NOT NULL,
+    Telefono       NVARCHAR(9)   NOT NULL,
+    Email          NVARCHAR(200) NULL,
     Fecha          DATE          NOT NULL,
     HoraInicio     TIME          NOT NULL,
-    HoraFin        TIME          NOT NULL,
-    Estado         VARCHAR(20)   NOT NULL DEFAULT 'pendiente'
+    HoraFin        TIME          NOT NULL,                -- calculada: HoraInicio + DuracionMin
+    Estado         NVARCHAR(20)  NOT NULL DEFAULT 'pendiente'
                                  CHECK (Estado IN ('pendiente','confirmada','completada','cancelada')),
-    Precio         DECIMAL(10,2) NOT NULL,
-    FechaCreacion  TIMESTAMP     NOT NULL DEFAULT NOW(),
-    FechaModifica  TIMESTAMP     NULL,
+    Precio         DECIMAL(10,2) NOT NULL,               -- precio al momento de reservar
+    FechaCreacion  DATETIME2     NOT NULL DEFAULT GETDATE(),
+    FechaModifica  DATETIME2     NULL,
 
     -- INV-01: Un barbero no puede tener dos citas activas en el mismo horario
     CONSTRAINT UQ_Cita_Barbero_Fecha_Hora
@@ -116,11 +129,13 @@ CREATE TABLE Citas (
 
     -- INV-03: Teléfono exactamente 9 dígitos numéricos
     CONSTRAINT CHK_Telefono_9Digitos
-        CHECK (Telefono ~ '^[0-9]{9}$'),
+        CHECK (Telefono LIKE '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
 
-    -- INV-02: Fecha de reserva no puede ser en el pasado
+    -- INV-02: Fecha de reserva no puede ser en el pasado (se valida también en capa de negocio)
+    -- Nota: la validación principal de INV-02 se hace en IReservaService; aquí solo
+    -- como salvaguarda de base de datos para inserciones directas.
     CONSTRAINT CHK_Fecha_Futura
-        CHECK (Fecha >= CURRENT_DATE)
+        CHECK (Fecha >= CAST(GETDATE() AS DATE))
 );
 GO
 
@@ -132,12 +147,12 @@ GO
 -- INV-10: Monto debe coincidir con el precio del servicio.
 -- ============================================================
 CREATE TABLE Pagos (
-    Id          SERIAL          PRIMARY KEY,
+    Id          INT             IDENTITY(1,1) PRIMARY KEY,
     CitaId      INT             NOT NULL REFERENCES Citas(Id) ON DELETE CASCADE,
-    Metodo      VARCHAR(20)     NOT NULL CHECK (Metodo IN ('Yape','Efectivo')),
+    Metodo      NVARCHAR(20)    NOT NULL CHECK (Metodo IN ('Yape','Efectivo')),
     Monto       DECIMAL(10, 2)  NOT NULL CHECK (Monto > 0),
-    FechaPago   TIMESTAMP       NOT NULL DEFAULT NOW(),
-    Observacion VARCHAR(300)    NULL,
+    FechaPago   DATETIME2       NOT NULL DEFAULT GETDATE(),
+    Observacion NVARCHAR(300)   NULL,
 
     -- INV-12: Una cita tiene como máximo un pago
     CONSTRAINT UQ_Pago_Cita UNIQUE (CitaId)
@@ -152,12 +167,12 @@ GO
 -- INV-15: Relación 1:1 con Citas (UNIQUE en CitaId).
 -- ============================================================
 CREATE TABLE Resenias (
-    Id             SERIAL        PRIMARY KEY,
+    Id             INT           IDENTITY(1,1) PRIMARY KEY,
     CitaId         INT           NOT NULL REFERENCES Citas(Id) ON DELETE CASCADE,
     BarberoId      INT           NOT NULL REFERENCES Barberos(Id),
-    Calificacion   SMALLINT      NOT NULL CHECK (Calificacion BETWEEN 1 AND 5),
-    Comentario     VARCHAR(500)  NULL,
-    FechaResenia   TIMESTAMP     NOT NULL DEFAULT NOW(),
+    Calificacion   TINYINT       NOT NULL CHECK (Calificacion BETWEEN 1 AND 5),
+    Comentario     NVARCHAR(500) NULL,
+    FechaResenia   DATETIME2     NOT NULL DEFAULT GETDATE(),
 
     -- INV-15: Una cita tiene como máximo una reseña
     CONSTRAINT UQ_Resenia_Cita UNIQUE (CitaId)
@@ -170,10 +185,27 @@ GO
 -- ============================================================
 
 -- Consultas de disponibilidad (UC-01, UC-02): filtro por barbero + fecha
-CREATE INDEX IX_Citas_Barbero_Fecha ON Citas (BarberoId, Fecha);
-CREATE INDEX IX_Citas_Fecha_Estado ON Citas (Fecha, Estado);
-CREATE INDEX IX_Citas_Codigo ON Citas (Codigo);
-CREATE INDEX IX_Pagos_FechaPago ON Pagos (FechaPago);
+CREATE INDEX IX_Citas_Barbero_Fecha
+    ON Citas (BarberoId, Fecha)
+    INCLUDE (HoraInicio, HoraFin, Estado);
+GO
+
+-- Dashboard admin (US-015): filtro por fecha de hoy
+CREATE INDEX IX_Citas_Fecha_Estado
+    ON Citas (Fecha, Estado)
+    INCLUDE (ServicioId, BarberoId, Precio);
+GO
+
+-- Búsqueda por código de reserva (UC-03)
+CREATE INDEX IX_Citas_Codigo
+    ON Citas (Codigo);
+GO
+
+-- Reporte de ingresos por barbero (UC-10, US-019)
+CREATE INDEX IX_Pagos_FechaPago
+    ON Pagos (FechaPago)
+    INCLUDE (Monto, Metodo, CitaId);
+GO
 
 -- ============================================================
 -- VISTAS SQL para reportes (US-019)
@@ -183,46 +215,49 @@ CREATE INDEX IX_Pagos_FechaPago ON Pagos (FechaPago);
 -- Vista: Ingresos por barbero (UC-10)
 CREATE VIEW v_ingresos_barbero AS
 SELECT
-    b."Id"          AS BarberoId,
-    b."Nombre"      AS Barbero,
-    COUNT(p."Id")   AS TotalCitas,
-    SUM(p."Monto")  AS IngresoTotal,
-    CAST(p."FechaPago" AS DATE) AS Fecha
-FROM "Pagos" p
-INNER JOIN "Citas" c ON c."Id" = p."CitaId"
-INNER JOIN "Barberos" b ON b."Id" = c."BarberoId"
-GROUP BY b."Id", b."Nombre", CAST(p."FechaPago" AS DATE);
+    b.Id          AS BarberoId,
+    b.Nombre      AS Barbero,
+    COUNT(p.Id)   AS TotalCitas,
+    SUM(p.Monto)  AS IngresoTotal,
+    CAST(p.FechaPago AS DATE) AS Fecha
+FROM Pagos p
+INNER JOIN Citas c ON c.Id = p.CitaId
+INNER JOIN Barberos b ON b.Id = c.BarberoId
+GROUP BY b.Id, b.Nombre, CAST(p.FechaPago AS DATE);
+GO
 
 -- Vista: Popularidad de servicios (UC-10)
 CREATE VIEW v_popularidad_servicios AS
 SELECT
-    s."Id"         AS ServicioId,
-    s."Nombre"     AS Servicio,
-    s."Precio",
-    COUNT(c."Id")  AS VecesReservado,
-    SUM(CASE WHEN c."Estado" = 'completada' THEN 1 ELSE 0 END) AS VecesCompletado
-FROM "Servicios" s
-LEFT JOIN "Citas" c ON c."ServicioId" = s."Id" AND c."Estado" != 'cancelada'
-GROUP BY s."Id", s."Nombre", s."Precio";
+    s.Id         AS ServicioId,
+    s.Nombre     AS Servicio,
+    s.Precio,
+    COUNT(c.Id)  AS VecesReservado,
+    SUM(CASE WHEN c.Estado = 'completada' THEN 1 ELSE 0 END) AS VecesCompletado
+FROM Servicios s
+LEFT JOIN Citas c ON c.ServicioId = s.Id AND c.Estado != 'cancelada'
+GROUP BY s.Id, s.Nombre, s.Precio;
+GO
 
 -- Vista: Agenda diaria (UC-07, UC-08 — Dashboard)
 CREATE VIEW v_agenda AS
 SELECT
-    c."Id",
-    c."Codigo",
-    c."Fecha",
-    c."HoraInicio",
-    c."HoraFin",
-    c."NombreCliente",
-    c."Telefono",
-    c."Estado",
-    c."Precio",
-    b."Nombre" AS Barbero,
-    s."Nombre" AS Servicio,
-    s."Emoji"  AS ServicioEmoji
-FROM "Citas" c
-INNER JOIN "Barberos" b ON b."Id" = c."BarberoId"
-INNER JOIN "Servicios" s ON s."Id" = c."ServicioId";
+    c.Id,
+    c.Codigo,
+    c.Fecha,
+    c.HoraInicio,
+    c.HoraFin,
+    c.NombreCliente,
+    c.Telefono,
+    c.Estado,
+    c.Precio,
+    b.Nombre AS Barbero,
+    s.Nombre AS Servicio,
+    s.Emoji  AS ServicioEmoji
+FROM Citas c
+INNER JOIN Barberos b ON b.Id = c.BarberoId
+INNER JOIN Servicios s ON s.Id = c.ServicioId;
+GO
 
 -- ============================================================
 -- TRIGGER: Recalcular promedio de calificación del barbero
@@ -241,32 +276,46 @@ INNER JOIN "Servicios" s ON s."Id" = c."ServicioId";
 -- INV-08: No permite cancelar citas completadas.
 -- INV-09: Libera el horario del barbero automáticamente.
 -- ============================================================
-CREATE OR REPLACE FUNCTION sp_cancelar_cita(p_cita_id INT)
-RETURNS TEXT AS $$
-DECLARE
-    v_estado VARCHAR(20);
+CREATE PROCEDURE sp_CancelarCita
+    @CitaId INT,
+    @Resultado NVARCHAR(100) OUTPUT
+AS
 BEGIN
-    SELECT "Estado" INTO v_estado FROM "Citas" WHERE "Id" = p_cita_id;
+    SET NOCOUNT ON;
+    DECLARE @EstadoActual NVARCHAR(20);
 
-    IF NOT FOUND THEN
-        RETURN 'ERROR: Cita no encontrada';
-    END IF;
+    SELECT @EstadoActual = Estado
+    FROM Citas
+    WHERE Id = @CitaId;
 
-    IF v_estado = 'completada' THEN
-        RETURN 'ERROR: No se puede cancelar una cita completada';
-    END IF;
+    IF @EstadoActual IS NULL
+    BEGIN
+        SET @Resultado = 'ERROR: Cita no encontrada';
+        RETURN;
+    END
 
-    IF v_estado = 'cancelada' THEN
-        RETURN 'ERROR: La cita ya está cancelada';
-    END IF;
+    IF @EstadoActual = 'completada'
+    BEGIN
+        -- INV-08: No se puede cancelar una cita completada
+        SET @Resultado = 'ERROR: No se puede cancelar una cita completada';
+        RETURN;
+    END
 
-    UPDATE "Citas"
-    SET "Estado" = 'cancelada', "FechaModifica" = NOW()
-    WHERE "Id" = p_cita_id;
+    IF @EstadoActual = 'cancelada'
+    BEGIN
+        SET @Resultado = 'ERROR: La cita ya está cancelada';
+        RETURN;
+    END
 
-    RETURN 'OK: Cita cancelada exitosamente';
+    -- Cancelar y liberar horario (INV-09: el UNIQUE constraint queda libre)
+    UPDATE Citas
+    SET Estado = 'cancelada',
+        FechaModifica = GETDATE()
+    WHERE Id = @CitaId;
+
+    SET @Resultado = 'OK: Cita cancelada exitosamente';
 END;
-$$ LANGUAGE plpgsql;
+GO
 
 -- ============================================================
 -- SEED DATA — Datos iniciales para desarrollo y demo
@@ -302,27 +351,29 @@ CROSS JOIN (
 -- Citas demo (referenciando a los barberos y servicios insertados)
 -- Nota: en producción la restricción CHK_Fecha_Futura impedirá insertar fechas pasadas;
 -- para el seed data se desactiva temporalmente o se usa la capa de aplicación.
-INSERT INTO "Citas" ("Codigo", "BarberoId", "ServicioId", "NombreCliente", "Telefono", "Email", "Fecha", "HoraInicio", "HoraFin", "Estado", "Precio") VALUES
-('C000001', 1, 1, 'Juan Huamán',    '987654321', 'juan@email.com', CURRENT_DATE, '10:00', '10:30', 'confirmada', 25.00),
-('C000002', 2, 4, 'Pedro Quispe',   '976543210', NULL,             CURRENT_DATE, '11:30', '12:30', 'pendiente',  45.00),
-('C000003', 2, 2, 'Luis Flores',    '965432109', 'luis@email.com', CURRENT_DATE + 1, '14:00', '14:45', 'pendiente', 30.00),
-('C000007', 1, 4, 'Renzo Palomino', '921098765', NULL,             CURRENT_DATE + 2, '15:00', '16:00', 'pendiente', 45.00);
+INSERT INTO Citas (Codigo, BarberoId, ServicioId, NombreCliente, Telefono, Email, Fecha, HoraInicio, HoraFin, Estado, Precio) VALUES
+('C000001', 1, 1, 'Juan Huamán',    '987654321', 'juan@email.com', CAST(GETDATE() AS DATE), '10:00', '10:30', 'confirmada', 25.00),
+('C000002', 2, 4, 'Pedro Quispe',   '976543210', NULL,             CAST(GETDATE() AS DATE), '11:30', '12:30', 'pendiente',  45.00),
+('C000003', 2, 2, 'Luis Flores',    '965432109', 'luis@email.com', DATEADD(DAY,1,CAST(GETDATE() AS DATE)), '14:00', '14:45', 'pendiente', 30.00),
+('C000007', 1, 4, 'Renzo Palomino', '921098765', NULL,             DATEADD(DAY,2,CAST(GETDATE() AS DATE)), '15:00', '16:00', 'pendiente', 45.00);
+
+GO
 ```
 
 ### 1.2 Correspondencia con el modelo EF Core (C#)
 
-La siguiente tabla muestra cómo cada tabla SQL se mapea en las clases del dominio:
+La siguiente tabla muestra cómo cada tabla PostgreSQL se mapea en las clases del dominio:
 
-| Tabla SQL | Clase C# | DbSet en LegacyBarberDbContext |
+| Tabla PostgreSQL | Clase C# | DbSet en LegacyBarberDbContext |
 |---|---|---|
 | `Barberos` | `Models/Barbero.cs` | `DbSet<Barbero> Barberos` |
 | `Servicios` | `Models/Servicio.cs` | `DbSet<Servicio> Servicios` |
 | `HorariosBarbero` | `Models/HorarioBarbero.cs` | `DbSet<HorarioBarbero> HorariosBarbero` |
 | `Citas` | `Models/Cita.cs` | `DbSet<Cita> Citas` |
 | `Pagos` | `Models/Pago.cs` | `DbSet<Pago> Pagos` |
-| `Resenias` | `Models/Reseña.cs` | `DbSet<Reseña> Reseñas` |
+| `Resenias` | `Models/Resenia.cs` | `DbSet<Resenia> Resenias` |
 
-Las restricciones `UNIQUE` del script se declaran en `CapponeDbContext.OnModelCreating()`:
+Las restricciones `UNIQUE` del script se declaran en `LegacyBarberDbContext.OnModelCreating()`:
 
 ```csharp
 // Restricción INV-01 en EF Core
@@ -423,11 +474,12 @@ Flecha desde el DbContext hacia el motor de base de datos con etiqueta `SQL gene
 
 ### 2.6 Base de Datos (extremo inferior)
 
-Elemento: **PostgreSQL**
+Elemento: **SQL Server LocalDB**
 
 Datos de conexión (para etiquetar el nodo):
-- Local: `Host=localhost;Database=LegacyBarberDB;Username=postgres`
-- Producción: Railway PostgreSQL (variable `DATABASE_URL`)
+- Servidor: `(localdb)\MSSQLLocalDB`
+- Base de datos: `CapponeDB`
+- Incluido en Visual Studio 2022 (no requiere instalación separada)
 
 ### 2.7 Flujo principal de una reserva (para el diagrama de secuencia o la leyenda)
 
@@ -465,7 +517,7 @@ Datos de conexión (para etiquetar el nodo):
 
 ### 2.10 Nota para Lucidchart
 
-- Usar **colores oscuros** consistentes con el dark theme del sistema: fondo `#0a1628`, acentos en rojo `#c0392b`, texto `#f0ece0`.
+- Usar **colores oscuros** consistentes con el dark theme del sistema: fondo `#1a1a1a`, acentos en dorado `#d4af37`, texto `#f0ece0`.
 - Separar las 3 capas con líneas horizontales gruesas y títulos en mayúsculas.
 - Las flechas de flujo HTTP deben ser de color diferente (azul o blanco) a las flechas de datos SQL (naranja/dorado).
 - El nodo LocalDB debe verse claramente separado de IIS Express para reforzar la separación de responsabilidades.
@@ -489,7 +541,7 @@ El prototipo cubre **7 pantallas** agrupadas en dos flujos: cliente y administra
 **Actor:** Cliente
 
 **Navbar (posición fija, fondo semitransparente oscuro):**
-- Logo "LEGACY BARBER" en rojo serif (izquierda)
+- Logo "CAPPONE" en dorado serif (izquierda)
 - Menú horizontal: Inicio · Servicios · Reservar · Admin (derecha)
 - Botón CTA "Reservar Ahora" en dorado (extremo derecho)
 
@@ -570,7 +622,7 @@ El prototipo cubre **7 pantallas** agrupadas en dos flujos: cliente y administra
 **Contenido (centrado, sobre fondo oscuro):**
 - Círculo dorado con ✓ grande
 - Título: "¡Reserva Confirmada!"
-- Subtítulo: "Te esperamos en Legacy Barber"
+- Subtítulo: "Te esperamos en Barbería Cappone"
 - Tarjeta resumen (borde sutil, fondo ligeramente más claro):
   - Fila: Código de reserva → **C######** (en dorado)
   - Fila: Servicio → Corte Moderno
@@ -590,7 +642,7 @@ El prototipo cubre **7 pantallas** agrupadas en dos flujos: cliente y administra
 **Actor:** Administrador
 
 **Diseño centrado en pantalla completa (fondo oscuro con gradiente dorado muy sutil):**
-- Logo LEGACY BARBER en rojo grande
+- Logo CAPPONE en dorado grande
 - Subtítulo: "PANEL ADMINISTRATIVO"
 - Card de login (borde sutil, fondo carta oscuro):
   - Título: "Iniciar Sesión"
@@ -608,7 +660,7 @@ El prototipo cubre **7 pantallas** agrupadas en dos flujos: cliente y administra
 **Actor:** Administrador (autenticado)
 
 **Navbar admin (fijo, negro):**
-- Logo LEGACY BARBER admin izquierda
+- Logo CAPPONE admin izquierda
 - Derecha: "Administrador" + botón "Cerrar Sesión"
 
 **Tabs horizontales:**
@@ -680,9 +732,9 @@ Pantalla 6/7         ──[Cerrar Sesión]────────────�
 |---|---|---|
 | `--bg-base` | `#0f0f0f` | Fondo de página |
 | `--bg-card` | `#1a1a1a` | Fondo de cards y paneles |
-| `--red` | `#c0392b` | Acentos, CTAs, precios |
-| `--red-dark` | `#96281b` | Hover de botones rojos |
-| `--red-muted` | `rgba(192,57,43,0.12)` | Fondo de elementos seleccionados |
+| `--gold` | `#d4af37` | Acentos, CTAs, precios |
+| `--gold-dark` | `#b8960f` | Hover de botones dorados |
+| `--gold-muted` | `rgba(212,175,55,0.12)` | Fondo de elementos seleccionados |
 | `--text-primary` | `#f0ece0` | Texto principal |
 | `--text-secondary` | `#9a9080` | Texto secundario |
 | `--text-muted` | `#5a5448` | Labels, hints |
@@ -701,6 +753,6 @@ Pantalla 6/7         ──[Cerrar Sesión]────────────�
 
 ---
 
-*Legacy Barber — Fase de Diseño v1.0 | Metodología Scrum + SDD*
+*LegacyBarber — Fase de Diseño v1.0 | Metodología Scrum + SDD*
 *IS-487 Gestión de Riesgos TI y Seguridad | UNSCH | Mayo 2026*
 
