@@ -1,0 +1,42 @@
+name: Desplegar app estatica a GitHub Pages
+
+# Publica la carpeta web-estatica/ en GitHub Pages en cada push a main.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "web-estatica/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un solo despliegue a la vez.
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir el sitio (carpeta web-estatica)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./web-estatica
+
+      - name: Desplegar a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
