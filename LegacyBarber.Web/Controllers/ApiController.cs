@@ -23,13 +23,11 @@ namespace LegacyBarber.Web.Controllers
         [HttpGet("horarios")]
         public async Task<IActionResult> GetHorarios(int barberoId, DateTime fecha, int servicioId)
         {
-            // Validación preventiva
             if (barberoId <= 0 || servicioId <= 0)
-                return BadRequest("ID de barbero o servicio inválido.");
+                return BadRequest("ID de barbero o servicio invalido.");
 
             var horarios = await _reservaService.ObtenerHorariosDisponiblesAsync(barberoId, fecha, servicioId);
 
-            // Si la respuesta es nula, retornamos NotFound
             if (horarios == null) return NotFound();
 
             return Ok(horarios);
@@ -41,7 +39,6 @@ namespace LegacyBarber.Web.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // INV-02: Validar que la fecha no sea pasada
             if (request.Fecha < DateTime.Today)
                 return BadRequest("No se pueden crear reservas para fechas pasadas.");
 
@@ -84,22 +81,22 @@ namespace LegacyBarber.Web.Controllers
                     return NotFound("Cita no encontrada.");
 
                 if (cita.Estado != "completada")
-                    return BadRequest("Solo se pueden crear reseñas para citas completadas.");
+                    return BadRequest("Solo se pueden crear resenas para citas completadas.");
 
-                var existeResenia = await _context.Reseñas.AnyAsync(r => r.CitaId == cita.Id);
+                var existeResenia = await _context.ReseÃ±as.AnyAsync(r => r.CitaId == cita.Id);
                 if (existeResenia)
-                    return BadRequest("Ya existe una reseña para esta cita.");
+                    return BadRequest("Ya existe una resena para esta cita.");
 
-                var resenia = new Reseña
+                var resenia = new ReseÃ±a
                 {
                     CitaId = request.CitaId,
                     BarberoId = cita.BarberoId,
                     Calificacion = request.Calificacion,
                     Comentario = request.Comentario,
-                    FechaReseña = DateTime.Now
+                    FechaReseÃ±a = DateTime.UtcNow
                 };
 
-                _context.Reseñas.Add(resenia);
+                _context.ReseÃ±as.Add(resenia);
                 await _context.SaveChangesAsync();
 
                 return Created($"/api/resenias/{resenia.Id}", resenia);
