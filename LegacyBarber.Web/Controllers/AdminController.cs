@@ -20,7 +20,7 @@ namespace LegacyBarber.Web.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Login(string usuario, string password)
         {
-            if (usuario == "admin" && password == "Cappone2026")
+            if (usuario == "admin" && password == "legacybarber2026")
             {
                 HttpContext.Session.SetString("AdminSession", "Activa");
                 return RedirectToAction(nameof(Dashboard));

@@ -1,31 +1,53 @@
-﻿@{
+@{
     Layout = null;
 }
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <title>Admin Login</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Legacy Barber</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/css/style.css" />
 </head>
-<body class="d-flex align-items-center justify-content-center" style="height: 100vh; background-color: var(--bg-base);">
-    <div class="card p-5" style="width: 100%; max-width: 420px; background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px;">
-        <div class="text-center mb-4">
-            <h1 class="text-warning logo-font m-0">LEGACY BARBER</h1>
-            <small class="text-muted">PANEL ADMINISTRATIVO</small>
+<body>
+<div class="position-relative overflow-hidden" style="min-height: 100vh; display:flex; align-items:center; background: linear-gradient(135deg, #060f1e 0%, #0a1628 60%, #1a0a0a 100%);">
+    <div class="position-absolute" style="inset:0; background: radial-gradient(ellipse at 30% 50%, rgba(192,57,43,0.12) 0%, transparent 55%), radial-gradient(ellipse at 80% 20%, rgba(192,57,43,0.07) 0%, transparent 50%); pointer-events:none;"></div>
+
+    <div class="container position-relative">
+        <div class="row justify-content-center">
+            <div class="col-md-4 fade-in-up">
+                <div class="p-5 position-relative overflow-hidden" style="background: linear-gradient(145deg, #0f2040, #1a0a0a); border: 1px solid rgba(192,57,43,0.25); border-radius: 20px; box-shadow: 0 20px 60px rgba(192,57,43,0.15);">
+                    <div class="position-absolute" style="inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(192,57,43,0.1) 0%, transparent 60%); pointer-events:none;"></div>
+                    <div class="position-relative text-center">
+                        <div class="mb-3" style="font-size:2.5rem;">⚙️</div>
+                        <h3 class="text-white mb-1 logo-font">LEGACY BARBER</h3>
+                        <div class="divider-red"></div>
+                        <p class="text-secondary small mt-2 mb-4">Panel Administrativo</p>
+
+                        <form asp-controller="Admin" asp-action="Login" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3 text-start">
+                                <label class="form-label text-secondary small">👤 Usuario</label>
+                                <input type="text" name="usuario" class="form-control border-secondary text-white p-3" style="background:rgba(255,255,255,0.05);" required />
+                            </div>
+                            <div class="mb-4 text-start">
+                                <label class="form-label text-secondary small">🔒 Contraseña</label>
+                                <input type="password" name="password" class="form-control border-secondary text-white p-3" style="background:rgba(255,255,255,0.05);" required />
+                            </div>
+                            <button type="submit" class="btn btn-gold w-100 py-3">Ingresar al Panel</button>
+                        </form>
+
+                        <div class="mt-4">
+                            <a href="/" class="text-secondary small text-decoration-none">← Volver al sitio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <form asp-controller="Admin" asp-action="Login" method="post">
-            @Html.AntiForgeryToken()
-            <div class="mb-3">
-                <label class="form-label text-secondary">Usuario</label>
-                <input type="text" name="usuario" class="form-control bg-dark text-white border-secondary" required />
-            </div>
-            <div class="mb-4">
-                <label class="form-label text-secondary">Contraseña</label>
-                <input type="password" name="password" class="form-control bg-dark text-white border-secondary" required />
-            </div>
-            <button type="submit" class="btn btn-gold w-100 py-2">Ingresar →</button>
-        </form>
     </div>
+</div>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
