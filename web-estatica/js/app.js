@@ -21,20 +21,105 @@ const STORAGE_KEY = "barberstudio.reservas";
 const seleccion = { servicio: null, barbero: null, fecha: null, hora: null };
 let pasoActual = 1;
 
-// --- Helpers de almacenamiento ---
-function getReservas() {
+// ============================================================
+// Capa de datos: usa Supabase (nube) si está configurado;
+// si no, cae a localStorage (solo este navegador).
+// ============================================================
+const cfg = window.APP_CONFIG || {};
+const USANDO_NUBE = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
+let sb = null;
+if (USANDO_NUBE && window.supabase) {
+  sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+}
+
+// Mapea la fila de la BD (snake_case) al objeto que usa la UI (camelCase)
+function filaAReserva(row) {
+  return {
+    codigo: row.codigo,
+    servicioId: row.servicio_id,
+    servicioNombre: row.servicio_nombre,
+    barberoId: row.barbero_id,
+    barberoNombre: row.barbero_nombre,
+    fecha: row.fecha,
+    hora: row.hora,
+    precio: Number(row.precio),
+    nombre: row.nombre,
+    telefono: row.telefono,
+    email: row.email,
+    creada: row.creada,
+  };
+}
+function reservaAFila(r) {
+  return {
+    codigo: r.codigo,
+    servicio_id: r.servicioId,
+    servicio_nombre: r.servicioNombre,
+    barbero_id: r.barberoId,
+    barbero_nombre: r.barberoNombre,
+    fecha: r.fecha,
+    hora: r.hora,
+    precio: r.precio,
+    nombre: r.nombre,
+    telefono: r.telefono,
+    email: r.email || null,
+  };
+}
+
+async function getReservas() {
+  if (sb) {
+    const { data, error } = await sb.from("reservas").select("*").order("fecha").order("hora");
+    if (error) { console.error("Supabase select:", error); return []; }
+    return (data || []).map(filaAReserva);
+  }
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
   catch { return []; }
 }
-function guardarReserva(reserva) {
-  const reservas = getReservas();
+
+// Devuelve las horas ocupadas de un barbero en una fecha
+async function getHorasOcupadas(barberoId, fecha) {
+  if (sb) {
+    const { data, error } = await sb
+      .from("reservas").select("hora")
+      .eq("barbero_id", barberoId).eq("fecha", fecha);
+    if (error) { console.error("Supabase select horas:", error); return []; }
+    return (data || []).map((r) => r.hora);
+  }
+  return getLocal()
+    .filter((r) => r.barberoId === barberoId && r.fecha === fecha)
+    .map((r) => r.hora);
+}
+
+async function guardarReserva(reserva) {
+  if (sb) {
+    const { error } = await sb.from("reservas").insert(reservaAFila(reserva));
+    if (error) {
+      // 23505 = violación de UNIQUE (horario ya tomado)
+      if (error.code === "23505") return { ok: false, motivo: "ocupado" };
+      console.error("Supabase insert:", error);
+      return { ok: false, motivo: "error" };
+    }
+    return { ok: true };
+  }
+  const reservas = getLocal();
   reservas.push(reserva);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas));
+  return { ok: true };
 }
-function eliminarReserva(codigo) {
-  const reservas = getReservas().filter((r) => r.codigo !== codigo);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas));
-  renderListaReservas();
+
+async function eliminarReserva(codigo) {
+  if (sb) {
+    const { error } = await sb.from("reservas").delete().eq("codigo", codigo);
+    if (error) console.error("Supabase delete:", error);
+  } else {
+    const reservas = getLocal().filter((r) => r.codigo !== codigo);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas));
+  }
+  await renderListaReservas();
+}
+
+function getLocal() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch { return []; }
 }
 function generarCodigo() {
   const n = Math.floor(100000 + Math.random() * 900000);
@@ -79,11 +164,10 @@ function renderOpcionesBarbero() {
 }
 
 // --- Render de horas disponibles (paso 3) ---
-function renderHoras() {
+async function renderHoras() {
   const cont = document.getElementById("opcionesHora");
-  const ocupadas = getReservas()
-    .filter((r) => r.barberoId === seleccion.barbero?.id && r.fecha === seleccion.fecha)
-    .map((r) => r.hora);
+  cont.innerHTML = `<div class="empty">Cargando horarios…</div>`;
+  const ocupadas = await getHorasOcupadas(seleccion.barbero?.id, seleccion.fecha);
 
   cont.innerHTML = HORAS.map((h) => {
     const taken = ocupadas.includes(h);
@@ -123,6 +207,7 @@ function irAPaso(paso) {
   });
   if (paso === 3) renderHoras();
   if (paso === 4) renderResumen();
+  // renderHoras es async; su resultado se pinta al resolverse.
   document.getElementById("reservar").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -162,7 +247,7 @@ function initFecha() {
 }
 
 // --- Enviar reserva ---
-document.getElementById("reservaForm").addEventListener("submit", (e) => {
+document.getElementById("reservaForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const nombre = document.getElementById("nombre").value.trim();
   const telefono = document.getElementById("telefono").value.trim();
@@ -171,11 +256,8 @@ document.getElementById("reservaForm").addEventListener("submit", (e) => {
   if (!nombre) { alert("Ingresa tu nombre."); return; }
   if (!/^\d{9}$/.test(telefono)) { alert("El teléfono debe tener exactamente 9 dígitos."); return; }
 
-  // Evitar doble reserva del mismo barbero/fecha/hora
-  const chocada = getReservas().some(
-    (r) => r.barberoId === seleccion.barbero.id && r.fecha === seleccion.fecha && r.hora === seleccion.hora
-  );
-  if (chocada) { alert("Ese horario acaba de ocuparse. Elige otra hora."); irAPaso(3); return; }
+  const btn = e.submitter;
+  if (btn) { btn.disabled = true; btn.textContent = "Guardando…"; }
 
   const reserva = {
     codigo: generarCodigo(),
@@ -189,7 +271,15 @@ document.getElementById("reservaForm").addEventListener("submit", (e) => {
     nombre, telefono, email,
     creada: new Date().toISOString(),
   };
-  guardarReserva(reserva);
+
+  const res = await guardarReserva(reserva);
+  if (btn) { btn.disabled = false; btn.textContent = "Confirmar reserva"; }
+
+  if (!res.ok) {
+    if (res.motivo === "ocupado") { alert("Ese horario acaba de ocuparse. Elige otra hora."); irAPaso(3); }
+    else { alert("No se pudo guardar la reserva. Intenta de nuevo."); }
+    return;
+  }
   mostrarConfirmacion(reserva);
   resetFormulario();
 });
@@ -214,10 +304,11 @@ function resetFormulario() {
 }
 
 // --- Modal "Mis reservas" ---
-function renderListaReservas() {
+async function renderListaReservas() {
   const cont = document.getElementById("listaReservas");
-  const reservas = getReservas().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
-  if (!reservas.length) { cont.innerHTML = `<div class="empty">Aún no tienes reservas.</div>`; return; }
+  cont.innerHTML = `<div class="empty">Cargando…</div>`;
+  const reservas = (await getReservas()).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  if (!reservas.length) { cont.innerHTML = `<div class="empty">Aún no hay reservas.</div>`; return; }
   cont.innerHTML = reservas.map((r) => `
     <div class="reserva-item">
       <div>
@@ -251,3 +342,11 @@ renderServiciosGrid();
 renderOpcionesServicio();
 renderOpcionesBarbero();
 initFecha();
+
+// Indicador de modo de almacenamiento
+const modo = document.getElementById("modoDatos");
+if (modo) {
+  modo.textContent = USANDO_NUBE
+    ? "Reservas guardadas en la nube (Supabase)."
+    : "Los datos se guardan solo en tu navegador (configura Supabase para la nube).";
+}

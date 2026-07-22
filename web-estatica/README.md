@@ -1,10 +1,32 @@
 # BarberStudio — App estática (GitHub Pages)
 
 Versión **estática** (HTML/CSS/JS puro) de un sistema de reservas de barbería,
-parecida a LegacyBarber pero con otra interfaz. **No tiene backend ni base de datos**:
-las reservas se guardan en el `localStorage` del navegador.
+parecida a LegacyBarber pero con otra interfaz. Se despliega **gratis en GitHub Pages**.
 
-Se despliega **gratis en GitHub Pages** con GitHub Actions.
+**Almacenamiento de las reservas (2 modos):**
+- **Nube (recomendado):** si configuras **Supabase** (Postgres gratis en la nube),
+  las reservas se guardan de verdad en la nube y se comparten entre todos los visitantes.
+- **Local (por defecto):** si no configuras Supabase, las reservas se guardan solo en el
+  `localStorage` del navegador (cada visitante ve las suyas).
+
+## Base de datos en la nube (Supabase)
+
+1. Crea una cuenta y un proyecto gratis en https://supabase.com
+2. En el **SQL Editor** de tu proyecto, pega y ejecuta el archivo
+   [`supabase-setup.sql`](supabase-setup.sql) (crea la tabla `reservas` + reglas de seguridad).
+3. Ve a **Project Settings → API** y copia:
+   - **Project URL**
+   - **Project API keys → `anon public`**
+4. Pega esos dos valores en [`js/config.js`](js/config.js):
+   ```js
+   window.APP_CONFIG = {
+     SUPABASE_URL: "https://TU-PROYECTO.supabase.co",
+     SUPABASE_ANON_KEY: "eyJhbGciOi...",
+   };
+   ```
+   > La `anon public key` es segura de poner en el frontend: el acceso lo controlan
+   > las políticas RLS del SQL. **Nunca** pongas la `service_role` key aquí.
+5. Haz commit y push. Listo: las reservas ya se guardan en la nube.
 
 ## Cómo publicarla (una sola vez)
 
