@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+Ôªøusing Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LegacyBarber.Infraestructura.Data;
 using LegacyBarber.Dominio.Models;
@@ -25,7 +25,7 @@ namespace LegacyBarber.Web.Controllers
                 HttpContext.Session.SetString("AdminSession", "Activa");
                 return RedirectToAction(nameof(Dashboard));
             }
-            ModelState.AddModelError("", "Credenciales inv·lidas.");
+            ModelState.AddModelError("", "Credenciales inv√°lidas.");
             return View();
         }
 
@@ -41,7 +41,7 @@ namespace LegacyBarber.Web.Controllers
                 .OrderBy(c => c.HoraInicio)
                 .ToListAsync();
 
-            // C·lculo analÌtico de mÈtricas del MVP
+            // C√°lculo anal√≠tico de m√©tricas del MVP
             var citasHoy = citas.Where(c => c.Fecha.Date == hoy.Date && c.Estado != "cancelada").ToList();
             ViewBag.CitasHoyCount = citasHoy.Count;
             ViewBag.IngresosHoy = citasHoy.Sum(c => c.Precio);
@@ -69,7 +69,7 @@ namespace LegacyBarber.Web.Controllers
                 cita.Estado = nuevoEstado;
                 cita.FechaModifica = DateTime.Now;
 
-                // Registro autom·tico de pago en Efectivo si se completa en local (RF-05)
+                // Registro autom√°tico de pago en Efectivo si se completa en local (RF-05)
                 if (nuevoEstado == "completada")
                 {
                     bool yaPagado = await _context.Pagos.AnyAsync(p => p.CitaId == cita.Id);
@@ -86,7 +86,7 @@ namespace LegacyBarber.Web.Controllers
             return RedirectToAction(nameof(Dashboard));
         }
 
-        // PANTALLA 7: ModificaciÛn de Cat·logo
+        // PANTALLA 7: Modificaci√≥n de Cat√°logo
         public async Task<IActionResult> Servicios()
         {
             if (string.IsNullOrEmpty(HttpContext.Session.GetString("AdminSession"))) return RedirectToAction(nameof(Login));
@@ -105,16 +105,16 @@ namespace LegacyBarber.Web.Controllers
                 servicio.Precio = precio;
                 servicio.DuracionMin = duracion;
                 await _context.SaveChangesAsync();
-                TempData["ToastMsg"] = $"? Cat·logo actualizado: {servicio.Nombre}.";
+                TempData["ToastMsg"] = $"? Cat√°logo actualizado: {servicio.Nombre}.";
             }
             return RedirectToAction(nameof(Servicios));
         }
 
-        // M”DULO REPORTES: Rendimiento y AnalÌtica de Negocio (RF-09 y RF-10)
-        [HttpGet("Admin/Reportes")] // Asegura la ruta limpia de administraciÛn
+        // M√ìDULO REPORTES: Rendimiento y Anal√≠tica de Negocio (RF-09 y RF-10)
+        [HttpGet("Admin/Reportes")] // Asegura la ruta limpia de administraci√≥n
         public async Task<IActionResult> Reportes()
         {
-            // 1. Muro de Seguridad: Si no hay sesiÛn, expulsa al Login
+            // 1. Muro de Seguridad: Si no hay sesi√≥n, expulsa al Login
             if (string.IsNullOrEmpty(HttpContext.Session.GetString("AdminSession")))
                 return RedirectToAction(nameof(Login));
 
@@ -130,15 +130,15 @@ namespace LegacyBarber.Web.Controllers
                 })
                 .ToListAsync();
 
-            // 3. BuzÛn de Calidad (RF-10): Carga Previa (Eager Loading) de las ReseÒas con sus relaciones
-            // Nota: Usamos el DbSet '_context.ReseÒas' tal como est· mapeado en tu base de datos CapponeDB
-            var listadoResenias = await _context.ReseÒas
+            // 3. Buz√≥n de Calidad (RF-10): Carga Previa (Eager Loading) de las Rese√±as con sus relaciones
+            // Nota: Usamos el DbSet '_context.Rese√±as' tal como est√° mapeado en tu base de datos CapponeDB
+            var listadoResenias = await _context.Rese√±as
                 .Include(r => r.Cita)
                 .Include(r => r.Barbero)
-                .OrderByDescending(r => r.FechaReseÒa)
+                .OrderByDescending(r => r.FechaRese√±a)
                 .ToListAsync();
 
-            // 4. Enviamos el listado de reseÒas como el modelo principal a la vista Reportes.cshtml
+            // 4. Enviamos el listado de rese√±as como el modelo principal a la vista Reportes.cshtml
             return View(listadoResenias);
         }
 

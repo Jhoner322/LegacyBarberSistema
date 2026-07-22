@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LegacyBarber.Aplicacion.Services;
 using LegacyBarber.Infraestructura.Data;
@@ -23,9 +23,9 @@ namespace LegacyBarber.Web.Controllers
         [HttpGet("horarios")]
         public async Task<IActionResult> GetHorarios(int barberoId, DateTime fecha, int servicioId)
         {
-            // Validaci�n preventiva
+            // Validación preventiva
             if (barberoId <= 0 || servicioId <= 0)
-                return BadRequest("ID de barbero o servicio inv�lido.");
+                return BadRequest("ID de barbero o servicio inválido.");
 
             var horarios = await _reservaService.ObtenerHorariosDisponiblesAsync(barberoId, fecha, servicioId);
 
@@ -84,22 +84,22 @@ namespace LegacyBarber.Web.Controllers
                     return NotFound("Cita no encontrada.");
 
                 if (cita.Estado != "completada")
-                    return BadRequest("Solo se pueden crear rese�as para citas completadas.");
+                    return BadRequest("Solo se pueden crear reseñas para citas completadas.");
 
-                var existeResenia = await _context.Rese�as.AnyAsync(r => r.CitaId == cita.Id);
+                var existeResenia = await _context.Reseñas.AnyAsync(r => r.CitaId == cita.Id);
                 if (existeResenia)
-                    return BadRequest("Ya existe una rese�a para esta cita.");
+                    return BadRequest("Ya existe una reseña para esta cita.");
 
-                var resenia = new Rese�a
+                var resenia = new Reseña
                 {
                     CitaId = request.CitaId,
                     BarberoId = cita.BarberoId,
                     Calificacion = request.Calificacion,
                     Comentario = request.Comentario,
-                    FechaRese�a = DateTime.Now
+                    FechaReseña = DateTime.Now
                 };
 
-                _context.Rese�as.Add(resenia);
+                _context.Reseñas.Add(resenia);
                 await _context.SaveChangesAsync();
 
                 return Created($"/api/resenias/{resenia.Id}", resenia);

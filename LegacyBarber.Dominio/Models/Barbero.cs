@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace LegacyBarber.Dominio.Models
 {
@@ -18,7 +18,7 @@ namespace LegacyBarber.Dominio.Models
         public bool Activo { get; set; } = true;
         public DateTime FechaRegistro { get; set; } = DateTime.Now;
 
-        // Relaciones de navegaci�n
+        // Relaciones de navegación
         public ICollection<HorarioBarbero> Horarios { get; set; } = new List<HorarioBarbero>();
         public ICollection<Cita> Citas { get; set; } = new List<Cita>();
     }

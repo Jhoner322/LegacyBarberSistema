@@ -1,0 +1,7 @@
+{
+  "//": "PLANTILLA. NO pongas aqui la contrasena real y NO subas el archivo real appsettings.Production.json al repositorio.",
+  "//2": "En produccion (SmarterASP) la cadena de conexion la inyecta GitHub Actions desde el secreto DB_CONNECTION_STRING.",
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=SQLXXXX.site4now.net;Initial Catalog=db_XXXX;User Id=db_XXXX_admin;Password=TU_PASSWORD;TrustServerCertificate=True;Encrypt=False"
+  }
+}

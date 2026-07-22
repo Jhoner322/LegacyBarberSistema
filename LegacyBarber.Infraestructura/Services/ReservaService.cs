@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -100,7 +100,7 @@ namespace LegacyBarber.Infraestructura.Services
                 await _context.SaveChangesAsync();
 
                 // Cumplimiento del UC-04 simulado por consola
-                Console.WriteLine($"[WHATSAPP SIMULATOR] Mensaje enviado a {request.Telefono}. C�digo: {codigoGenerado}");
+                Console.WriteLine($"[WHATSAPP SIMULATOR] Mensaje enviado a {request.Telefono}. Código: {codigoGenerado}");
 
                 return nuevaCita;
             }

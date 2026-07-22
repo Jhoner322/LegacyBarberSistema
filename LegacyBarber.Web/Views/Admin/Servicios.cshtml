@@ -1,11 +1,11 @@
-@model IEnumerable<LegacyBarber.Dominio.Models.Servicio>
+锘緻model IEnumerable<LegacyBarber.Dominio.Models.Servicio>
 @{
     Layout = null;
 }
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <title>Panel Cat醠ogo</title>
+    <title>Panel Cat谩logo</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/style.css" />
     <nav class="navbar-custom d-flex align-items-center">
@@ -14,12 +14,12 @@
                 <span class="logo-font text-warning fs-4">LEGACY BARBER <span class="text-muted small fs-6">admin</span></span>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-secondary px-3 me-2">?? Ver Sitio P鷅lico</a>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-secondary px-3 me-2">?? Ver Sitio P煤blico</a>
 
                 <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-gold btn-sm px-3">?? Citas</a>
-                <a asp-controller="Admin" asp-action="Servicios" class="btn btn-outline-gold btn-sm px-3">?? Cat醠ogo</a>
+                <a asp-controller="Admin" asp-action="Servicios" class="btn btn-outline-gold btn-sm px-3">?? Cat谩logo</a>
                 <a asp-controller="Admin" asp-action="Reportes" class="btn btn-outline-gold btn-sm px-3">?? Reportes</a>
-                <a asp-controller="Admin" asp-action="Logout" class="btn btn-outline-secondary btn-sm">Cerrar Sesi髇</a>
+                <a asp-controller="Admin" asp-action="Logout" class="btn btn-outline-secondary btn-sm">Cerrar Sesi贸n</a>
             </div>
         </div>
     </nav>
@@ -28,11 +28,11 @@
     <nav class="navbar-custom d-flex align-items-center">
         <div class="container d-flex justify-content-between align-items-center">
             <span class="logo-font text-warning fs-4">LEGACY BARBER <span class="text-muted small fs-6">admin</span></span>
-            <a asp-controller="Admin" asp-action="Logout" class="btn btn-outline-secondary btn-sm">Cerrar Sesi髇</a>
+            <a asp-controller="Admin" asp-action="Logout" class="btn btn-outline-secondary btn-sm">Cerrar Sesi贸n</a>
         </div>
     </nav>
     <div class="container my-5 py-4">
-        <h2 class="text-white mb-4">Gesti髇 de Cat醠ogo de Servicios</h2>
+        <h2 class="text-white mb-4">Gesti贸n de Cat谩logo de Servicios</h2>
         @if (TempData["ToastMsg"] != null)
         {
             <div class="alert alert-success bg-dark text-success border-success mb-4">@TempData["ToastMsg"]</div>
@@ -52,7 +52,7 @@
                                 <input type="number" step="0.5" name="precio" value="@serv.Precio" class="form-control bg-dark text-white border-secondary py-1" required />
                             </div>
                             <div class="mb-3">
-                                <label class="text-muted small">Duraci髇 (min)</label>
+                                <label class="text-muted small">Duraci贸n (min)</label>
                                 <input type="number" name="duracion" value="@serv.DuracionMin" class="form-control bg-dark text-white border-secondary py-1" required />
                             </div>
                             <button type="submit" class="btn btn-gold w-100 btn-sm py-2">?? Guardar Cambios</button>
