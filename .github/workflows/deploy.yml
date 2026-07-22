@@ -1,0 +1,50 @@
+name: Desplegar a SmarterASP.NET
+
+# Se ejecuta automaticamente en cada push a main.
+# Tambien se puede lanzar a mano desde la pestana "Actions" de GitHub.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restaurar dependencias
+        run: dotnet restore LegacyBarber.Web/LegacyBarber.Web.csproj
+
+      - name: Compilar y publicar (Release)
+        run: dotnet publish LegacyBarber.Web/LegacyBarber.Web.csproj -c Release -o ./publish
+
+      - name: Inyectar la cadena de conexion de produccion
+        # Escribe appsettings.Production.json dentro de la carpeta publicada
+        # usando el secreto DB_CONNECTION_STRING (nunca queda en el repositorio).
+        env:
+          CONN: ${{ secrets.DB_CONNECTION_STRING }}
+        run: |
+          python3 - <<'PY'
+          import os, json
+          path = "./publish/appsettings.Production.json"
+          data = {"ConnectionStrings": {"DefaultConnection": os.environ["CONN"]}}
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          print("appsettings.Production.json generado.")
+          PY
+
+      - name: Subir por FTP a SmarterASP.NET
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./publish/
+          server-dir: /wwwroot/

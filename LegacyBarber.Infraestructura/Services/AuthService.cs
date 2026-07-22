@@ -1,4 +1,4 @@
-using LegacyBarber.Aplicacion.Services;
+﻿using LegacyBarber.Aplicacion.Services;
 
 namespace LegacyBarber.Infraestructura.Services
 {
@@ -6,7 +6,7 @@ namespace LegacyBarber.Infraestructura.Services
     {
         public bool Autenticar(string usuario, string password)
         {
-            // Credenciales estipuladas en la fase de an�lisis
+            // Credenciales estipuladas en la fase de análisis
             return usuario == "admin" && password == "Cappone2026";
         }
     }

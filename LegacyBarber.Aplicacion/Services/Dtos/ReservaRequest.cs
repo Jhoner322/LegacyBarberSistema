@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace LegacyBarber.Aplicacion.Services.Dtos
@@ -15,12 +15,12 @@ namespace LegacyBarber.Aplicacion.Services.Dtos
         public DateTime Fecha { get; set; }
 
         [Required]
-        public string Hora { get; set; } = string.Empty; // Captura el string "hh:mm" del botón seleccionado
+        public string Hora { get; set; } = string.Empty; // Captura el string "hh:mm" del botÃ³n seleccionado
 
         [Required, StringLength(100)]
         public string NombreCliente { get; set; } = string.Empty;
 
-        [Required, RegularExpression(@"^\d{9}$")] // INV-03: Validación estricta de 9 dígitos
+        [Required, RegularExpression(@"^\d{9}$")] // INV-03: ValidaciÃ³n estricta de 9 dÃ­gitos
         public string Telefono { get; set; } = string.Empty;
 
         [EmailAddress]

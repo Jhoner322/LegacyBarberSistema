@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+Ôªøusing Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authentication;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
@@ -24,7 +24,7 @@ namespace LegacyBarber.Web.Controllers
         {
             if (await _context.ClientesUsers.AnyAsync(u => u.Email == email))
             {
-                ModelState.AddModelError("", "El correo electrÛnico ya se encuentra registrado.");
+                ModelState.AddModelError("", "El correo electr√≥nico ya se encuentra registrado.");
                 return View();
             }
 
@@ -32,7 +32,7 @@ namespace LegacyBarber.Web.Controllers
             {
                 Nombre = nombre,
                 Email = email,
-                Password = password, // ContraseÒa directa para pruebas r·pidas de laboratorio
+                Password = password, // Contrase√±a directa para pruebas r√°pidas de laboratorio
                 Telefono = telefono
             };
 
@@ -53,7 +53,7 @@ namespace LegacyBarber.Web.Controllers
 
             if (usuario == null)
             {
-                ModelState.AddModelError("", "Correo o contraseÒa incorrectos.");
+                ModelState.AddModelError("", "Correo o contrase√±a incorrectos.");
                 return View();
             }
 

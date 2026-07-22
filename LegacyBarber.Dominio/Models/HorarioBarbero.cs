@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace LegacyBarber.Dominio.Models
 {
@@ -11,7 +11,7 @@ namespace LegacyBarber.Dominio.Models
         public Barbero? Barbero { get; set; }
 
         [Required]
-        [Range(0, 6)] // 0 = Domingo, 1 = Lunes, ..., 6 = S�bado
+        [Range(0, 6)] // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
         public int DiaSemana { get; set; }
 
         [Required]

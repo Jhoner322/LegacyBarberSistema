@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+ï»¿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LegacyBarber.Dominio.Models
@@ -21,7 +21,7 @@ namespace LegacyBarber.Dominio.Models
         [Required, StringLength(100)]
         public string NombreCliente { get; set; } = string.Empty;
 
-        [Required, RegularExpression(@"^\d{9}$")] // INV-03: Teléfono celular de 9 dígitos exactos
+        [Required, RegularExpression(@"^\d{9}$")] // INV-03: TelÃ©fono celular de 9 dÃ­gitos exactos
         public string Telefono { get; set; } = string.Empty;
 
         [EmailAddress, StringLength(200)]
@@ -48,8 +48,8 @@ namespace LegacyBarber.Dominio.Models
 
         // Relaciones 1:1
         public Pago? Pago { get; set; }
-        public Reseña? Reseña { get; set; }
-        // Relación con el Cliente Autenticado (Opcional para mantener compatibilidad)
+        public ReseÃ±a? ReseÃ±a { get; set; }
+        // RelaciÃ³n con el Cliente Autenticado (Opcional para mantener compatibilidad)
         public int? ClienteId { get; set; }
     }
 }
