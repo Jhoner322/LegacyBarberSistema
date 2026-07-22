@@ -21,6 +21,6 @@ namespace LegacyBarber.Dominio.Models
         [StringLength(500)]
         public string? Comentario { get; set; }
 
-        public DateTime FechaReseña { get; set; } = DateTime.Now;
+        public DateTime FechaReseña { get; set; } = DateTime.UtcNow;
     }
 }

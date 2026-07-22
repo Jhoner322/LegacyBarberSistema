@@ -1,32 +1,73 @@
-﻿@{
+@{
     ViewData["Title"] = "Registro de Cliente";
 }
-<div class="container my-5 py-5 text-center">
-    <div class="card p-5 mx-auto shadow" style="max-width: 460px; background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 15px;">
-        <h3 class="text-white mb-2">Crea tu Cuenta</h3>
-        <p class="text-secondary small mb-4">Únete para separar turnos al instante</p>
 
-        <form asp-action="Registro" method="post">
-            @Html.AntiForgeryToken()
-            <div class="mb-3 text-start">
-                <label class="form-label text-muted">Nombre Completo</label>
-                <input type="text" name="nombre" class="form-control bg-dark text-white border-secondary" required />
-            </div>
-            <div class="mb-3 text-start">
-                <label class="form-label text-muted">Número de Celular</label>
-                <input type="tel" name="telefono" placeholder="997128598" class="form-control bg-dark text-white border-secondary" required />
-            </div>
-            <div class="mb-3 text-start">
-                <label class="form-label text-muted">Correo Electrónico</label>
-                <input type="email" name="email" class="form-control bg-dark text-white border-secondary" required />
-            </div>
-            <div class="mb-4 text-start">
-                <label class="form-label text-muted">Contraseña</label>
-                <input type="password" name="password" class="form-control bg-dark text-white border-secondary" required />
+<div class="position-relative overflow-hidden" style="min-height: 100vh; display:flex; align-items:center; background: linear-gradient(135deg, #060f1e 0%, #0a1628 60%, #1a0a0a 100%);">
+    <div class="position-absolute" style="inset:0; background: radial-gradient(ellipse at 70% 50%, rgba(192,57,43,0.12) 0%, transparent 55%), radial-gradient(ellipse at 20% 20%, rgba(192,57,43,0.07) 0%, transparent 50%); pointer-events:none;"></div>
+
+    <div class="container position-relative">
+        <div class="row justify-content-center align-items-center g-5">
+
+            <div class="col-md-5 d-none d-md-block text-center fade-in-up">
+                <div class="mb-4" style="font-size: 5rem;">✂️</div>
+                <h2 class="text-white logo-font display-6">LEGACY BARBER</h2>
+                <div class="divider-red"></div>
+                <p class="text-secondary mt-3">Únete y reserva tu cita en minutos.<br>Sin esperas, sin llamadas.</p>
+                <div class="d-flex justify-content-center gap-4 mt-4">
+                    <div class="text-center">
+                        <div class="text-danger fw-bold fs-5">500+</div>
+                        <div class="text-secondary" style="font-size:0.75rem;">Clientes</div>
+                    </div>
+                    <div style="width:1px; background:rgba(255,255,255,0.1);"></div>
+                    <div class="text-center">
+                        <div class="text-danger fw-bold fs-5">2</div>
+                        <div class="text-secondary" style="font-size:0.75rem;">Barberos</div>
+                    </div>
+                    <div style="width:1px; background:rgba(255,255,255,0.1);"></div>
+                    <div class="text-center">
+                        <div class="text-danger fw-bold fs-5">4</div>
+                        <div class="text-secondary" style="font-size:0.75rem;">Servicios</div>
+                    </div>
+                </div>
             </div>
 
-            <button type="submit" class="btn btn-gold w-100 py-2 mb-3">Registrarme</button>
-            <p class="text-secondary small m-0">¿Ya tienes cuenta? <a asp-action="Login" class="text-warning text-decoration-none">Inicia sesión</a></p>
-        </form>
+            <div class="col-md-5 fade-in-up">
+                <div class="p-5 position-relative overflow-hidden" style="background: linear-gradient(145deg, #0f2040, #1a0a0a); border: 1px solid rgba(192,57,43,0.25); border-radius: 20px; box-shadow: 0 20px 60px rgba(192,57,43,0.15);">
+                    <div class="position-absolute" style="inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(192,57,43,0.1) 0%, transparent 60%); pointer-events:none;"></div>
+
+                    <div class="position-relative">
+                        <div class="text-center mb-4">
+                            <h3 class="text-white mb-1">Crea tu Cuenta</h3>
+                            <div class="divider-red"></div>
+                            <p class="text-secondary small mt-2">Únete para separar turnos al instante</p>
+                        </div>
+
+                        <form asp-action="Registro" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">👤 Nombre Completo</label>
+                                <input type="text" name="nombre" class="form-control border-secondary text-white p-3" style="background:rgba(255,255,255,0.05);" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">📱 Número de Celular</label>
+                                <input type="tel" name="telefono" placeholder="997128598" class="form-control border-secondary text-white p-3" style="background:rgba(255,255,255,0.05);" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small">📧 Correo Electrónico</label>
+                                <input type="email" name="email" class="form-control border-secondary text-white p-3" style="background:rgba(255,255,255,0.05);" required />
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-secondary small">🔒 Contraseña</label>
+                                <input type="password" name="password" class="form-control border-secondary text-white p-3" style="background:rgba(255,255,255,0.05);" required />
+                            </div>
+
+                            <button type="submit" class="btn btn-gold w-100 py-3 mb-3">Registrarme</button>
+                            <p class="text-secondary small text-center m-0">¿Ya tienes cuenta? <a asp-action="Login" class="text-danger text-decoration-none fw-bold">Inicia sesión</a></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
 </div>

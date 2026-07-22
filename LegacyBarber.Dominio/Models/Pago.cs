@@ -18,7 +18,7 @@ namespace LegacyBarber.Dominio.Models
         [Column(TypeName = "decimal(10, 2)")]
         public decimal Monto { get; set; }
 
-        public DateTime FechaPago { get; set; } = DateTime.Now;
+        public DateTime FechaPago { get; set; } = DateTime.UtcNow;
 
         [StringLength(300)]
         public string? Observacion { get; set; }

@@ -8,7 +8,7 @@ namespace LegacyBarber.Dominio.Models
         public int Id { get; set; }
 
         [Required, StringLength(10)]
-        public string Codigo { get; set; } = string.Empty; // Formato C######
+        public string Codigo { get; set; } = string.Empty;
 
         [Required]
         public int BarberoId { get; set; }
@@ -21,7 +21,7 @@ namespace LegacyBarber.Dominio.Models
         [Required, StringLength(100)]
         public string NombreCliente { get; set; } = string.Empty;
 
-        [Required, RegularExpression(@"^\d{9}$")] // INV-03: Teléfono celular de 9 dígitos exactos
+        [Required, RegularExpression(@"^\d{9}$")]
         public string Telefono { get; set; } = string.Empty;
 
         [EmailAddress, StringLength(200)]
@@ -37,19 +37,17 @@ namespace LegacyBarber.Dominio.Models
         public TimeSpan HoraFin { get; set; }
 
         [Required, StringLength(20)]
-        public string Estado { get; set; } = "pendiente"; // pendiente, confirmada, completada, cancelada
+        public string Estado { get; set; } = "pendiente";
 
         [Required]
         [Column(TypeName = "decimal(10, 2)")]
         public decimal Precio { get; set; }
 
-        public DateTime FechaCreacion { get; set; } = DateTime.Now;
+        public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
         public DateTime? FechaModifica { get; set; }
 
-        // Relaciones 1:1
         public Pago? Pago { get; set; }
-        public Reseña? Reseña { get; set; }
-        // Relación con el Cliente Autenticado (Opcional para mantener compatibilidad)
+        public ReseÃ±a? ReseÃ±a { get; set; }
         public int? ClienteId { get; set; }
     }
 }

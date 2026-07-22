@@ -6,12 +6,14 @@ using LegacyBarber.Infraestructura.Data;
 using LegacyBarber.Aplicacion.Services;
 using LegacyBarber.Infraestructura.Services;
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. Configuración de Base de Datos
 builder.Services.AddDbContext<CapponeDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
-    b => b.MigrationsAssembly("LegacyBarber.Web")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
+    b => b.MigrationsAssembly("CapponeSistema.Infraestructura")));
 
 // 2. Configuración de Sesiones y Autenticación
 builder.Services.AddDistributedMemoryCache();

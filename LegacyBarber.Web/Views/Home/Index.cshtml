@@ -1,66 +1,146 @@
-﻿@{
+@{
     ViewData["Title"] = "Inicio";
     var barberos = ViewBag.Barberos as IEnumerable<Barbero>;
     var servicios = ViewBag.Servicios as IEnumerable<Servicio>;
 }
-<div class="container my-5 py-5 text-center text-md-start">
-    @if (TempData["ErrorConcurrencia"] != null)
-    {
-        <div class="alert alert-danger border-danger bg-dark text-danger">@TempData["ErrorConcurrencia"]</div>
-    }
-    <div class="row align-items-center">
-        <div class="col-md-6">
-            <span class="badge border border-warning text-warning mb-3">◆ BARBERÍA AYACUCHO</span>
-            <h1 class="display-3 text-white">El arte del corte<br><span class="text-warning" style="font-style: italic;">perfectamente ejecutado</span></h1>
-            <p class="text-secondary lead fs-5">Reserva tu cita en minutos, 24/7 desde tu smartphone.</p>
-            <div class="mt-4">
-                <a href="#modulo-reserva" class="btn btn-gold btn-lg px-4 py-2 me-3">Reservar Ahora</a>
-                <a href="#seccion-servicios" class="btn btn-outline-gold btn-lg px-4 py-2">Ver Servicios</a>
-            </div>
-        </div>
 
-        <div class="col-md-6 text-center d-none d-md-block">
-            <div class="p-3 border border-secondary rounded d-inline-block shadow" style="background: var(--bg-card); max-width: 420px;">
-                <img src="~/images/foto-barberia.jpg" class="img-fluid rounded" alt="Legacy Barber Local" style="max-height: 280px; object-fit: cover;" />
-                <h5 class="text-muted mt-3 logo-font mb-0" style="font-size: 0.9rem; letter-spacing: 2px;">LEGACY BARBER</h5>
+@if (TempData["ErrorConcurrencia"] != null)
+{
+    <div class="alert alert-danger border-danger bg-dark text-danger mx-4 mt-3">@TempData["ErrorConcurrencia"]</div>
+}
+
+<div class="hero-section position-relative overflow-hidden" style="min-height: 90vh; display:flex; align-items:center;">
+    <div class="hero-bg-overlay"></div>
+    <div class="container position-relative z-1 py-5">
+        <div class="row align-items-center">
+            <div class="col-md-6 fade-in-up">
+                <a href="https://www.google.com/maps/search/barberia+ayacucho" target="_blank"
+                   class="badge border border-danger text-danger mb-3 text-decoration-none px-3 py-2"
+                   style="cursor:pointer; font-size:0.75rem; letter-spacing:2px;">
+                    📍 BARBERÍA · AYACUCHO
+                </a>
+                <h1 class="display-2 text-white fw-bold lh-1 mb-3">
+                    El arte<br>del corte<br>
+                    <span class="text-danger" style="font-style:italic;">perfecto</span>
+                </h1>
+                <p class="text-secondary lead mb-4" style="max-width:420px;">
+                    Reserva tu cita en minutos, 24/7 desde tu smartphone. Sin esperas, sin llamadas.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#modulo-reserva" class="btn btn-gold btn-lg px-5 py-3">✂️ Reservar Ahora</a>
+                    <a href="#seccion-servicios" class="btn btn-outline-gold btn-lg px-4 py-3">Ver Servicios</a>
+                </div>
+                <div class="d-flex gap-4 mt-5">
+                    <div>
+                        <div class="text-danger fw-bold fs-4">500+</div>
+                        <div class="text-secondary small">Clientes felices</div>
+                    </div>
+                    <div style="width:1px; background:rgba(255,255,255,0.1);"></div>
+                    <div>
+                        <div class="text-danger fw-bold fs-4">2</div>
+                        <div class="text-secondary small">Barberos expertos</div>
+                    </div>
+                    <div style="width:1px; background:rgba(255,255,255,0.1);"></div>
+                    <div>
+                        <div class="text-danger fw-bold fs-4">4</div>
+                        <div class="text-secondary small">Servicios premium</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-center d-none d-md-block fade-in-up">
+                <div class="position-relative d-inline-block">
+                    <div class="img-glow-border">
+                        <img src="~/images/foto-barberia.jpg" class="img-fluid rounded-3" alt="Legacy Barber"
+                             style="max-height:380px; object-fit:cover; width:100%;" />
+                    </div>
+                    <div class="position-absolute bottom-0 start-0 m-3 px-3 py-2 rounded-3"
+                         style="background:rgba(10,22,40,0.9); border:1px solid rgba(192,57,43,0.3); backdrop-filter:blur(8px);">
+                        <div class="text-white small fw-bold">💈 LEGACY BARBER</div>
+                        <div class="text-secondary" style="font-size:0.7rem;">Ayacucho, Perú</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<div id="seccion-servicios" class="container my-5 py-5">
-    <div class="text-center mb-5">
-        <small class="text-warning text-uppercase">Nuestros Servicios</small>
-        <h2 class="text-white display-5">Elige tu <span class="text-warning">experiencia</span></h2>
-    </div>
-    <div class="row g-4">
-        @foreach (var serv in servicios!)
-        {
-            <div class="col-md-3">
-                <div class="card-servicio p-4 text-center h-100">
-                    <div class="fs-1 mb-3">@serv.Emoji</div>
-                    <h4 class="text-white">@serv.Nombre</h4>
-                    <p class="text-secondary small">@serv.Descripcion</p>
-                    <h3 class="text-warning">S/ @serv.Precio</h3>
-                    <span class="badge bg-secondary mb-3">⏱ @serv.DuracionMin min</span>
+<div class="py-5 position-relative overflow-hidden" style="background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-card) 100%);">
+    <div class="position-absolute" style="inset:0; background: radial-gradient(ellipse at 50% 50%, rgba(192,57,43,0.1) 0%, transparent 70%); pointer-events:none;"></div>
+    <div class="container position-relative">
+        <div class="text-center mb-5">
+            <small class="text-danger text-uppercase" style="letter-spacing:3px;">¿Por qué nosotros?</small>
+            <h2 class="text-white display-6 mt-1">La experiencia <span class="text-danger">Legacy</span></h2>
+            <div class="divider-red"></div>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-3 h-100">
+                    <div class="feature-icon mb-3">⚡</div>
+                    <h5 class="text-white">Reserva Express</h5>
+                    <p class="text-secondary small mb-0">Agenda tu cita en menos de 2 minutos, sin llamadas ni esperas.</p>
                 </div>
             </div>
-        }
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-3 h-100">
+                    <div class="feature-icon mb-3">🏆</div>
+                    <h5 class="text-white">Barberos Expertos</h5>
+                    <p class="text-secondary small mb-0">Profesionales con años de experiencia en cortes clásicos y modernos.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-3 h-100">
+                    <div class="feature-icon mb-3">💳</div>
+                    <h5 class="text-white">Pago Fácil</h5>
+                    <p class="text-secondary small mb-0">Paga con Yape o efectivo. Rápido, seguro y sin complicaciones.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="seccion-servicios" class="py-5 my-5 position-relative overflow-hidden">
+    <div class="position-absolute" style="inset:0; background: radial-gradient(ellipse at 50% 50%, rgba(192,57,43,0.12) 0%, transparent 70%); pointer-events:none;"></div>
+    <div class="container position-relative">
+        <div class="text-center mb-5">
+            <small class="text-danger text-uppercase" style="letter-spacing:3px;">Nuestros Servicios</small>
+            <h2 class="text-white display-5 mt-1">Elige tu <span class="text-danger">experiencia</span></h2>
+            <div class="divider-red"></div>
+        </div>
+        <div class="row g-4">
+            @foreach (var serv in servicios!)
+            {
+                <div class="col-md-3">
+                    <div class="card-servicio p-4 text-center h-100">
+                        <div class="fs-1 mb-3">@serv.Emoji</div>
+                        <h4 class="text-white">@serv.Nombre</h4>
+                        <p class="text-secondary small">@serv.Descripcion</p>
+                        <h3 class="text-danger">S/ @serv.Precio</h3>
+                        <span class="badge mb-3" style="background:rgba(192,57,43,0.15); color:#c0392b; border:1px solid rgba(192,57,43,0.3);">⏱ @serv.DuracionMin min</span>
+                    </div>
+                </div>
+            }
+        </div>
     </div>
 </div>
 
 <div id="modulo-reserva" class="container my-5 py-5">
-    <div class="card p-5 mx-auto" style="max-width: 720px; background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px;">
+    <div class="text-center mb-4">
+        <small class="text-danger text-uppercase" style="letter-spacing:3px;">Agenda tu turno</small>
+        <h2 class="text-white display-6 mt-1">Módulo de <span class="text-danger">Reservas</span></h2>
+        <div class="divider-red"></div>
+    </div>
+    <div class="card p-5 mx-auto position-relative overflow-hidden" style="max-width: 720px; background: linear-gradient(145deg, #0f2040, #1a0a0a); border: 1px solid rgba(192,57,43,0.25); border-radius: 20px; box-shadow: 0 20px 60px rgba(192,57,43,0.15);">
+        <div class="position-absolute" style="inset:0; background: radial-gradient(ellipse at 50% 0%, rgba(192,57,43,0.1) 0%, transparent 60%); pointer-events:none;"></div>
 
         <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary" style="--bs-border-opacity: .1;">
-            <h5 class="text-white m-0 logo-font">Módulo de Reservas</h5>
+            <h5 class="text-white m-0 logo-font">Tu reserva</h5>
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <span class="small text-muted">🟢 Sesión: <strong class="text-warning">@User.Identity.Name</strong> | <a asp-controller="Account" asp-action="Logout" class="text-danger text-decoration-none ms-1">Salir</a></span>
+                <span class="small text-muted">🟢 Sesión: <strong class="text-danger">@User.Identity.Name</strong> | <a asp-controller="Account" asp-action="Logout" class="text-danger text-decoration-none ms-1">Salir</a></span>
             }
             else
             {
-                <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-outline-gold px-3 py-1" style="font-size:0.75rem;">🔑 Iniciar Sesión Cliente</a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-outline-gold px-3 py-1" style="font-size:0.75rem;">🔑 Iniciar Sesión</a>
             }
         </div>
 
@@ -86,7 +166,7 @@
                         <div class="col-12">
                             <div class="selectable-box d-flex justify-content-between align-items-center" onclick="selectServio(@serv.Id)">
                                 <div><span>@serv.Emoji</span> <strong class="ms-2">@serv.Nombre</strong></div>
-                                <div class="text-warning fs-5">S/ @serv.Precio</div>
+                                <div class="text-danger fs-5">S/ @serv.Precio</div>
                             </div>
                         </div>
                     }
@@ -103,6 +183,7 @@
                             <div class="selectable-box text-center p-4" onclick="selectBarbero(@barb.Id)">
                                 <div class="fs-1 mb-2">@barb.Avatar</div>
                                 <h5 class="text-white m-0">@barb.Nombre</h5>
+                                <small class="text-secondary">@barb.Especialidad</small>
                             </div>
                         </div>
                     }
@@ -133,33 +214,55 @@
 
             <div class="wizard-step d-none" id="step5">
                 <h3 class="text-white mb-4">Tus datos de contacto</h3>
-
                 <div class="mb-3">
-                    <label class="form-label text-secondary">Nombre Completo *</label>
+                    <label class="form-label text-secondary">👤 Nombre Completo *</label>
                     <input type="text" class="form-control bg-dark text-white border-secondary" name="NombreCliente"
                            value="@(User.Identity?.IsAuthenticated == true ? User.Identity.Name : "")" required />
                 </div>
-
                 <div class="mb-3">
-                    <label class="form-label text-secondary">Teléfono (9 dígitos) *</label>
+                    <label class="form-label text-secondary">📱 Teléfono (9 dígitos) *</label>
                     <input type="text" class="form-control bg-dark text-white border-secondary" name="Telefono"
                            value="@(User.Identity?.IsAuthenticated == true ? User.FindFirst("Telefono")?.Value : "")" required pattern="^\d{9}$" />
                 </div>
-
                 <div class="mb-3">
-                    <label class="form-label text-secondary">Correo Electrónico *</label>
+                    <label class="form-label text-secondary">📧 Correo Electrónico *</label>
                     <input type="email" class="form-control bg-dark text-white border-secondary" name="Email"
                            value="@(User.Identity?.IsAuthenticated == true ? User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value : "")" required />
                 </div>
-
                 <div class="d-flex justify-content-between mt-4">
                     <button type="button" class="btn btn-outline-secondary" onclick="prevStep(4)">← Anterior</button>
-                    <button type="submit" class="btn btn-gold px-5">Confirmar Reserva</button>
+                    <button type="submit" class="btn btn-gold px-5">✅ Confirmar Reserva</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
+
+<style>
+    .hero-section { background: linear-gradient(135deg, #060f1e 0%, #0a1628 60%, #0f1f3d 100%); }
+    .hero-bg-overlay {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 70% 50%, rgba(192,57,43,0.08) 0%, transparent 60%);
+    }
+    .img-glow-border {
+        border-radius: 16px;
+        padding: 3px;
+        background: linear-gradient(135deg, rgba(192,57,43,0.6), rgba(192,57,43,0.1));
+        box-shadow: 0 0 40px rgba(192,57,43,0.2);
+    }
+    .feature-card {
+        background: linear-gradient(145deg, #0f2040, #1a0a0a);
+        border: 1px solid rgba(192,57,43,0.2);
+        box-shadow: 0 4px 20px rgba(192,57,43,0.1);
+        transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+        border-color: rgba(192,57,43,0.5);
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(192,57,43,0.2);
+    }
+    .feature-icon { font-size: 2.5rem; }
+</style>
 
 <script>
     function selectServio(id) {
