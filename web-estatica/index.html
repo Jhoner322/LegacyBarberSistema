@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber Studio — Reserva tu cita</title>
+  <meta name="description" content="Reserva tu cita en la barbería de forma rápida y sencilla." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#inicio" class="brand">
+        <span class="brand__logo">💈</span>
+        <span class="brand__name">Barber<strong>Studio</strong></span>
+      </a>
+      <nav class="nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#" id="navMisReservas">Mis reservas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Barbería premium</p>
+          <h1>Tu mejor corte, <span>a un clic</span> de distancia</h1>
+          <p class="hero__lead">Reserva tu cita en menos de un minuto. Elige tu servicio, tu barbero y tu horario. Sin llamadas, sin esperas.</p>
+          <a href="#reservar" class="btn btn--primary btn--lg">Reservar ahora</a>
+        </div>
+        <div class="hero__card">
+          <div class="hero__card-row"><span>✂️</span> Cortes clásicos y modernos</div>
+          <div class="hero__card-row"><span>🧔</span> Arreglo de barba profesional</div>
+          <div class="hero__card-row"><span>⭐</span> Barberos especializados</div>
+          <div class="hero__card-row"><span>🕒</span> Lun a Sáb · 9:00 – 19:30</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <h2 class="section__title">Nuestros servicios</h2>
+        <p class="section__subtitle">Precios en soles (S/). Elige el que más te guste.</p>
+        <div class="grid servicios" id="serviciosGrid"><!-- generado por JS --></div>
+      </div>
+    </section>
+
+    <!-- RESERVAR -->
+    <section id="reservar" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Reserva tu cita</h2>
+        <p class="section__subtitle">Completa los pasos. Al final recibirás tu código de reserva.</p>
+
+        <div class="stepper" id="stepper">
+          <div class="step is-active" data-step="1"><span>1</span> Servicio</div>
+          <div class="step" data-step="2"><span>2</span> Barbero</div>
+          <div class="step" data-step="3"><span>3</span> Fecha y hora</div>
+          <div class="step" data-step="4"><span>4</span> Tus datos</div>
+        </div>
+
+        <form id="reservaForm" class="card form" novalidate>
+          <!-- PASO 1 -->
+          <div class="panel is-active" data-panel="1">
+            <h3>1. Elige un servicio</h3>
+            <div class="options" id="opcionesServicio"></div>
+            <div class="form__actions">
+              <button type="button" class="btn btn--primary" data-next>Continuar</button>
+            </div>
+          </div>
+
+          <!-- PASO 2 -->
+          <div class="panel" data-panel="2">
+            <h3>2. Elige tu barbero</h3>
+            <div class="options" id="opcionesBarbero"></div>
+            <div class="form__actions">
+              <button type="button" class="btn btn--ghost" data-prev>Atrás</button>
+              <button type="button" class="btn btn--primary" data-next>Continuar</button>
+            </div>
+          </div>
+
+          <!-- PASO 3 -->
+          <div class="panel" data-panel="3">
+            <h3>3. Elige fecha y hora</h3>
+            <div class="field">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha" required />
+            </div>
+            <div class="field">
+              <label>Hora disponible</label>
+              <div class="horas" id="opcionesHora"></div>
+            </div>
+            <div class="form__actions">
+              <button type="button" class="btn btn--ghost" data-prev>Atrás</button>
+              <button type="button" class="btn btn--primary" data-next>Continuar</button>
+            </div>
+          </div>
+
+          <!-- PASO 4 -->
+          <div class="panel" data-panel="4">
+            <h3>4. Tus datos</h3>
+            <div class="field">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required />
+            </div>
+            <div class="field">
+              <label for="telefono">Teléfono (9 dígitos)</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="987654321" inputmode="numeric" maxlength="9" required />
+            </div>
+            <div class="field">
+              <label for="email">Email (opcional)</label>
+              <input type="email" id="email" name="email" placeholder="tucorreo@email.com" />
+            </div>
+
+            <div class="resumen" id="resumen"></div>
+
+            <div class="form__actions">
+              <button type="button" class="btn btn--ghost" data-prev>Atrás</button>
+              <button type="submit" class="btn btn--primary">Confirmar reserva</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CONFIRMACIÓN -->
+  <div class="modal" id="modalConfirmacion" aria-hidden="true">
+    <div class="modal__box card">
+      <div class="modal__check">✔</div>
+      <h3>¡Reserva confirmada!</h3>
+      <p>Guarda tu código de reserva:</p>
+      <div class="codigo" id="codigoReserva">C000000</div>
+      <div class="modal__detalle" id="modalDetalle"></div>
+      <button class="btn btn--primary" id="cerrarModal">Entendido</button>
+    </div>
+  </div>
+
+  <!-- MODAL MIS RESERVAS -->
+  <div class="modal" id="modalReservas" aria-hidden="true">
+    <div class="modal__box card modal__box--wide">
+      <div class="modal__head">
+        <h3>Mis reservas</h3>
+        <button class="modal__close" id="cerrarReservas">✕</button>
+      </div>
+      <div id="listaReservas" class="lista-reservas"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>💈 BarberStudio — Demo estática. <span id="modoDatos">Los datos se guardan en tu navegador.</span></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
